@@ -7,7 +7,7 @@
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
   <meta name="msapplication-TileImage" content="img/pool-icon.png">
   <meta name="theme-color" content="#f4efdf">
-  <script>try{const t=localStorage.getItem('arqop-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <script>document.documentElement.dataset.theme='light';try{localStorage.removeItem('arqop-theme')}catch(e){}</script>
   
   <title>ARQOP Mining Pool</title>
   
@@ -176,7 +176,6 @@ Apply one or more of the following classes to get the desired effect
 			-->
           </ul>
           <a class="site-home-link" href="https://arqop.org/">About ARQOP <span aria-hidden="true">↗</span></a>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span class="theme-toggle-mark" aria-hidden="true">◐</span><span data-theme-label>Dark mode</span></button>
         </div>
       </nav>
     </header>
@@ -265,7 +264,6 @@ Apply one or more of the following classes to get the desired effect
 			-->
           </ul>
           <a class="site-home-link" href="https://arqop.org/">About ARQOP <span aria-hidden="true">↗</span></a>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span class="theme-toggle-mark" aria-hidden="true">◐</span><span data-theme-label>Dark mode</span></button>
         </div>
       </nav>
     </header>
