@@ -147,6 +147,7 @@ body{background-image:none!important}
 .table>thead>tr>th{color:#F4EEDC!important}
 .card-header.bg-aqua,.card-header.bg-blue-gradient,.bg-aqua,.info-box-icon.bg-aqua,.btn-info{color:#F4EEDC!important}
 #main-sidebar .logo a,#main-sidebar .logo p{color:#F4EEDC!important}
+#main-sidebar .sidebar-menu>li:nth-child(4n+1)>a i{color:#F4EEDC!important;text-shadow:none!important}
 .content-header{position:relative;overflow:hidden;padding-right:92px!important}
 .content-header::before{content:"";position:absolute;left:28px;bottom:0;width:96px;height:12px;background:url("../img/motifs/checker-strip.svg") left center/64px 16px repeat-x;pointer-events:none}
 .content-header::after{content:"";position:absolute;right:20px;top:50%;width:48px;height:48px;transform:translateY(-50%) rotate(7deg);background:url("../img/motifs/sunburst.svg") center/contain no-repeat;pointer-events:none}
