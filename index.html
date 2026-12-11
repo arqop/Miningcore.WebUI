@@ -222,7 +222,7 @@ Apply one or more of the following classes to get the desired effect
 
 <!-- INDEX FOOTER --> 
     <footer class="main-index-footer">
-      <strong>&copy; <script>document.write(new Date().getFullYear())</script> ARQOP Pool · <a target="_blank" rel="noopener" href="https://github.com/arqop/Miningcore.WebUI">Open source UI</a></strong>
+      <strong>&copy; <span class="current-year"></span> ARQOP Pool · <a target="_blank" rel="noopener" href="https://github.com/arqop/Miningcore.WebUI">Open source UI</a></strong>
     </footer>
 
   </div>
@@ -743,7 +743,7 @@ Apply one or more of the following classes to get the desired effect
   </div> 
 
   <footer class="main-footer">
-	<strong>&copy; <script>document.write(new Date().getFullYear())</script> ARQOP Pool · <a target="_blank" rel="noopener" href="https://github.com/arqop/Miningcore.WebUI">Open source UI</a></strong>
+	<strong>&copy; <span class="current-year"></span> ARQOP Pool · <a target="_blank" rel="noopener" href="https://github.com/arqop/Miningcore.WebUI">Open source UI</a></strong>
   </footer>
  
   </div> <!-- end main-pool -->
@@ -753,6 +753,7 @@ Apply one or more of the following classes to get the desired effect
   <!-- Miningcore JS -->
   <script type="text/javascript">
     $(document).ready(function() {
+      $(".current-year").text(new Date().getFullYear());
       loadIndex();
     });
   </script>
