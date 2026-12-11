@@ -385,7 +385,6 @@ function loadConnectPage() {
       }
 
       var coinName = pool.coin.name || pool.coin.type;
-      var coinType = pool.coin.type.toLowerCase();
       var algorithm = pool.coin.algorithm;
       var ports = pool.ports || {};
       var defaultPort = Object.keys(ports)[0];
@@ -425,22 +424,17 @@ function loadConnectPage() {
           config += "</td></tr>";
         });
         var endpoint = stratumAddress + ":" + defaultPort;
-        $("#miner-config").html("").load("poolconfig/" + coinType + ".html", function(response, status) {
-          if (status === "error") {
-            $("#miner-config").load("poolconfig/default.html", function() {
-              var template = $(this).html()
-                .replace(/{{ stratumAddress }}/g, endpoint)
-                .replace(/{{ coinName }}/g, coinName)
-                .replace(/{{ aglorithm }}/g, algorithm);
-              $(this).html(template);
-            });
-          } else {
-            var template = $(this).html()
-              .replace(/{{ stratumAddress }}/g, endpoint)
-              .replace(/{{ coinName }}/g, coinName)
-              .replace(/{{ aglorithm }}/g, algorithm);
-            $(this).html(template);
+        $("#miner-config").html("").load("poolconfig/default.html", function(response, status) {
+          if (status !== "success") {
+            $(this).html("<div class='alert alert-warning'>Miner connection instructions are unavailable.</div>");
+            return;
           }
+
+          var template = $(this).html()
+            .replace(/{{ stratumAddress }}/g, endpoint)
+            .replace(/{{ coinName }}/g, coinName)
+            .replace(/{{ aglorithm }}/g, algorithm);
+          $(this).html(template);
         });
       } else {
         $("#auxpowNotice").hide().empty();
