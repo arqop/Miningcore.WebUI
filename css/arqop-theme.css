@@ -102,6 +102,12 @@ html,body{background:var(--paper)!important;color:var(--ink)!important;font-fami
 :root[data-theme=dark] #main-sidebar .sidebar-menu>li.active>a,:root[data-theme=dark] #main-sidebar .sidebar-menu>li.active>a span,:root[data-theme=dark] #main-sidebar .sidebar-menu>li.active>a i{background:#d5f568!important;color:#171717!important}
 :root[data-theme=dark] #main-sidebar .sidebar-menu>li:hover>a,:root[data-theme=dark] #main-sidebar .sidebar-menu>li:hover>a span,:root[data-theme=dark] #main-sidebar .sidebar-menu>li:hover>a i{background:#ff65b5!important;color:#171717!important}
 :root[data-theme=dark] #main-sidebar .logo{background:#171b35!important;border-bottom:3px solid #f4e653!important}
+/* Give sidebar icons a high-contrast Memphis color rhythm. */
+#main-sidebar .sidebar-menu>li:nth-child(4n+1)>a i{color:#3564f5!important;text-shadow:2px 2px 0 #ffd642}
+#main-sidebar .sidebar-menu>li:nth-child(4n+2)>a i{color:#d94336!important;text-shadow:2px 2px 0 #ffd642}
+#main-sidebar .sidebar-menu>li:nth-child(4n+3)>a i{color:#147b65!important;text-shadow:2px 2px 0 #55c9ad}
+#main-sidebar .sidebar-menu>li:nth-child(4n)>a i{color:#c53e32!important;text-shadow:2px 2px 0 #55c9ad}
+#main-sidebar .sidebar-menu>li.active>a i,#main-sidebar .sidebar-menu>li:hover>a i{color:#171717!important;text-shadow:none}
 @media(max-width:767px){.route-connect{min-width:128px;padding:7px 8px!important}.route-connect-label{font-size:12px}.route-pill{font-size:8px;padding:4px 6px}}
 @media(max-width:767px){.main-index-header .navbar,.main-header .navbar{padding:0 10px;gap:7px;min-height:58px}.header-text{font-size:11px!important;max-width:calc(100vw - 155px);white-space:normal;line-height:1.2}.navbar-custom-menu{flex:none}.theme-toggle{gap:4px;margin:5px 2px;padding:7px 8px;font-size:7px}.content{padding:0 12px 20px!important}.content-header{padding:20px 14px 10px!important}.table-responsive{border:0!important}}
 .site-home-link{display:inline-flex;align-items:center;gap:5px;margin:7px 4px;padding:8px 10px;border:2px solid var(--ink);background:var(--yellow);color:#171717!important;font-size:9px;font-weight:900;letter-spacing:.04em;text-decoration:none!important;text-transform:uppercase;white-space:nowrap;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}.site-home-link:hover{background:var(--pink);color:#171717!important;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
