@@ -7,6 +7,7 @@ html,body{background:var(--paper)!important;color:var(--ink)!important;font-fami
 /* Give the pool UI the full Memphis / Prismatic palette, not just themed surfaces. */
 :root{--blue:#3564f5;--red:#f14b3a;--mint:#39b994;--yellow:#ffd642;--pink:#f65b9b;--lime:#d8f34d}
 :root[data-theme=dark]{--blue:#477dff;--red:#ff625c;--mint:#37cfb5;--yellow:#f4e653;--pink:#ff65b5;--lime:#d5f568}
+.card .card-header{margin:0!important;border-radius:2px 2px 0 0!important}
 .main-index-header,.main-header{background:var(--blue)!important}
 .main-sidebar,.logo{background:#24283a!important}
 .main-sidebar{border-right:4px solid var(--pink)!important}
