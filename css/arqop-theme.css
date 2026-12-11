@@ -83,14 +83,22 @@ html,body{background:var(--paper)!important;color:var(--ink)!important;font-fami
 .page-connect #miner-config .card-body{padding:22px 24px!important}
 .page-connect #miner-config .card-body h2{margin:0 0 16px!important;font-size:clamp(22px,2vw,28px)!important;line-height:1.25!important;font-weight:900!important}
 :root[data-theme=dark] .page-connect .card-header .card-title,:root[data-theme=dark] .page-connect .card-header .card-category{color:var(--ink)!important}
-/* Prismatic sidebar: remove the old wallpaper and keep every item legible. */
-#main-sidebar{background:#1a2144!important;background-image:linear-gradient(155deg,#263b86 0%,#282044 48%,#171c36 100%)!important}
+/* Memphis light sidebar: warm color blocks with dark, readable navigation. */
+#main-sidebar{background:#fff0b8!important;background-image:linear-gradient(155deg,#fff0b8 0%,#ffe5ef 55%,#d8f6f0 100%)!important;border-right:4px solid #f65b9b!important}
 #main-sidebar::after{display:none!important;content:none!important}
 #main-sidebar>.sidebar{background:transparent!important}
-#main-sidebar .sidebar-menu>li>a,#main-sidebar .sidebar-menu>li>a span,#main-sidebar .sidebar-menu>li>a i,#main-sidebar .logo a,#main-sidebar .logo p{color:#f7f5ff!important}
-#main-sidebar .sidebar-menu>li>a i{color:#79e7ff!important}
-#main-sidebar .sidebar-menu>li.active>a,#main-sidebar .sidebar-menu>li.active>a span,#main-sidebar .sidebar-menu>li.active>a i{background:#d5f568!important;color:#171717!important}
-#main-sidebar .sidebar-menu>li:hover>a,#main-sidebar .sidebar-menu>li:hover>a span,#main-sidebar .sidebar-menu>li:hover>a i{background:#ff65b5!important;color:#171717!important}
-#main-sidebar .logo{background:#171b35!important;border-bottom:3px solid #f4e653!important}
+#main-sidebar .sidebar-menu>li>a,#main-sidebar .sidebar-menu>li>a span{color:#202238!important}
+#main-sidebar .sidebar-menu>li>a i{color:#4e46d8!important}
+#main-sidebar .sidebar-menu>li.active>a,#main-sidebar .sidebar-menu>li.active>a span,#main-sidebar .sidebar-menu>li.active>a i{background:#ffd642!important;color:#171717!important}
+#main-sidebar .sidebar-menu>li:hover>a,#main-sidebar .sidebar-menu>li:hover>a span,#main-sidebar .sidebar-menu>li:hover>a i{background:#f65b9b!important;color:#171717!important}
+#main-sidebar .logo{background:#3564f5!important;border-bottom:3px solid #ffd642!important}
+#main-sidebar .logo a,#main-sidebar .logo p{color:#fff!important}
+/* Prismatic dark sidebar: deep blue-purple field with luminous navigation. */
+:root[data-theme=dark] #main-sidebar{background:#1a2144!important;background-image:linear-gradient(155deg,#263b86 0%,#282044 48%,#171c36 100%)!important}
+:root[data-theme=dark] #main-sidebar .sidebar-menu>li>a,:root[data-theme=dark] #main-sidebar .sidebar-menu>li>a span,:root[data-theme=dark] #main-sidebar .logo a,:root[data-theme=dark] #main-sidebar .logo p{color:#f7f5ff!important}
+:root[data-theme=dark] #main-sidebar .sidebar-menu>li>a i{color:#79e7ff!important}
+:root[data-theme=dark] #main-sidebar .sidebar-menu>li.active>a,:root[data-theme=dark] #main-sidebar .sidebar-menu>li.active>a span,:root[data-theme=dark] #main-sidebar .sidebar-menu>li.active>a i{background:#d5f568!important;color:#171717!important}
+:root[data-theme=dark] #main-sidebar .sidebar-menu>li:hover>a,:root[data-theme=dark] #main-sidebar .sidebar-menu>li:hover>a span,:root[data-theme=dark] #main-sidebar .sidebar-menu>li:hover>a i{background:#ff65b5!important;color:#171717!important}
+:root[data-theme=dark] #main-sidebar .logo{background:#171b35!important;border-bottom:3px solid #f4e653!important}
 @media(max-width:767px){.route-connect{min-width:128px;padding:7px 8px!important}.route-connect-label{font-size:12px}.route-pill{font-size:8px;padding:4px 6px}}
 @media(max-width:767px){.main-index-header .navbar,.main-header .navbar{padding:0 10px;gap:7px;min-height:58px}.header-text{font-size:11px!important;max-width:calc(100vw - 155px);white-space:normal;line-height:1.2}.navbar-custom-menu{flex:none}.theme-toggle{gap:4px;margin:5px 2px;padding:7px 8px;font-size:7px}.content{padding:0 12px 20px!important}.content-header{padding:20px 14px 10px!important}.table-responsive{border:0!important}}
