@@ -189,7 +189,7 @@ function loadHomePage() {
         poolCoinTableTemplate += "<td class='fee'>" + value.poolFeePercent + " %</td>";
         poolCoinTableTemplate += "<td class='net-hash'>" + _formatter(value.networkStats.networkHashrate, 5, "H/s") + "</td>";
         poolCoinTableTemplate += "<td class='net-diff'>" + _formatter(value.networkStats.networkDifficulty, 5, "") + "</td>";
-        poolCoinTableTemplate += "<td class='card-btn'><a class='btn btn-primary' href='" + routeHref + "'>" + routeAction + "</a></td>";
+        poolCoinTableTemplate += "<td><a class='btn btn-primary' href='" + routeHref + "'>" + routeAction + "</a></td>";
         poolCoinTableTemplate += "</tr>";
       });
       $(".pool-coin-table").html(poolCoinTableTemplate);
