@@ -6,6 +6,8 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
   <meta name="msapplication-TileImage" content="img/pool-icon.png">
+  <meta name="theme-color" content="#f4efdf">
+  <script>try{const t=localStorage.getItem('arqop-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}</script>
   
   <title>ARQOP Mining Pool</title>
   
@@ -31,6 +33,7 @@
   <link rel="stylesheet" href="css/miningcore-colors.css">
   <link rel="stylesheet" href="css/bootstrap-toggle.css">  
   <link rel="stylesheet" href="css/bootstrap-notify.css">
+  <link rel="stylesheet" href="css/arqop-theme.css">
   
   <script src="js/jquery.js"></script>
   <script src="js/bootstrap.js"></script>
@@ -172,6 +175,7 @@ Apply one or more of the following classes to get the desired effect
 			<li><a href="#" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a></li> 
 			-->
           </ul>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span class="theme-toggle-mark" aria-hidden="true">◐</span><span data-theme-label>Dark mode</span></button>
         </div>
       </nav>
     </header>
@@ -259,6 +263,7 @@ Apply one or more of the following classes to get the desired effect
 			<li><a href="#" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a></li> 
 			-->
           </ul>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme"><span class="theme-toggle-mark" aria-hidden="true">◐</span><span data-theme-label>Dark mode</span></button>
         </div>
       </nav>
     </header>
@@ -757,6 +762,7 @@ Apply one or more of the following classes to get the desired effect
       loadIndex();
     });
   </script>
+  <script src="js/arqop-theme.js"></script>
 
 </body>
 </html>
