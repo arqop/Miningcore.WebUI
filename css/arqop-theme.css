@@ -73,5 +73,14 @@ html,body{background:var(--paper)!important;color:var(--ink)!important;font-fami
 :root[data-theme=dark] .route-connect{border-color:#f5f0df!important}
 :root[data-theme=dark] .route-connect-direct{background:#ff6458!important;color:#17110d!important;box-shadow:5px 5px 0 #f4e653!important}
 :root[data-theme=dark] .route-connect-auxpow{background:linear-gradient(125deg,#744bff,#e33fca)!important;color:#fff!important;box-shadow:5px 5px 0 #25ddce!important}
+/* Keep Connect page card headings inside their colored header bands. */
+.page-connect .card-header{display:block!important;padding:20px 24px 18px!important;min-height:0!important;line-height:normal!important}
+.page-connect .card-header h3.card-title,.page-connect #miner-config .card-header h4.card-title{display:block!important;margin:0!important;padding:0!important;font-size:clamp(22px,2.2vw,30px)!important;line-height:1.25!important;font-weight:900!important}
+.page-connect .card-header .card-title i{margin-right:8px}
+.page-connect .card-header p.card-category{display:block!important;margin:8px 0 0!important;padding:0!important;font-size:clamp(14px,1.35vw,17px)!important;line-height:1.4!important;font-weight:700!important}
+.page-connect .card-header .card-title,.page-connect .card-header .card-category{color:#171717!important}
+.page-connect #miner-config .card-body{padding:22px 24px!important}
+.page-connect #miner-config .card-body h2{margin:0 0 16px!important;font-size:clamp(22px,2vw,28px)!important;line-height:1.25!important;font-weight:900!important}
+:root[data-theme=dark] .page-connect .card-header .card-title,:root[data-theme=dark] .page-connect .card-header .card-category{color:var(--ink)!important}
 @media(max-width:767px){.route-connect{min-width:128px;padding:7px 8px!important}.route-connect-label{font-size:12px}.route-pill{font-size:8px;padding:4px 6px}}
 @media(max-width:767px){.main-index-header .navbar,.main-header .navbar{padding:0 10px;gap:7px;min-height:58px}.header-text{font-size:11px!important;max-width:calc(100vw - 155px);white-space:normal;line-height:1.2}.navbar-custom-menu{flex:none}.theme-toggle{gap:4px;margin:5px 2px;padding:7px 8px;font-size:7px}.content{padding:0 12px 20px!important}.content-header{padding:20px 14px 10px!important}.table-responsive{border:0!important}}
