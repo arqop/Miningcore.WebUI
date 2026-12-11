@@ -23,7 +23,7 @@
 
 
 // read WebURL from current browser
-var WebURL         = window.location.protocol + "//" + window.location.hostname + "/";  // Website URL is:  https://domain.com/
+var WebURL         = window.location.protocol + "//" + window.location.host + "/";  // Website URL is:  https://domain.com/
 // WebURL correction if not ends with /
 if (WebURL.substring(WebURL.length-1) != "/")
 {
@@ -303,7 +303,7 @@ function loadBlocksPage() {
       var blockList = "";
       if (data.length > 0) {
         $.each(data, function(index, value) {
-		  var createDate = convertLocalDateToUTCDate(new Date(value.created),false);
+		  var createDate = new Date(value.created);
           var effort = Math.round(value.effort * 100);
           var effortClass = "";
           if (effort < 30) {
@@ -356,7 +356,7 @@ function loadPaymentsPage() {
       var paymentList = "";
       if (data.length > 0) {
         $.each(data, function(index, value) {
-          var createDate = convertLocalDateToUTCDate(new Date(value.created),false);
+          var createDate = new Date(value.created);
           paymentList += '<tr>';
           paymentList +=   "<td>" + createDate + "</td>";
           paymentList +=   '<td><a href="' + value.addressInfoLink + '" target="_blank">' + value.address.substring(0, 12) + ' &hellip; ' + value.address.substring(value.address.length - 12) + '</td>';
@@ -603,7 +603,7 @@ function loadStatsChart() {
       
       $.each(data.stats, function(index, value) {
         if (labels.length === 0 || (labels.length + 1) % 4 === 1) {
-          var createDate = convertLocalDateToUTCDate(new Date(value.created),false);
+          var createDate = new Date(value.created);
           labels.push(createDate.getHours() + ":00");
         } else {
           labels.push("");
@@ -754,10 +754,7 @@ function loadDashboardChart(walletAddress) {
 		
         $.each(data, function(index, value) {
           if (labels.length === 0 || (labels.length + 1) % 4 === 1) {
-            var createDate = convertLocalDateToUTCDate(
-              new Date(value.created),
-              false
-            );
+            var createDate = new Date(value.created);
             labels.push(createDate.getHours() + ":00");
           } else {
             labels.push("");
