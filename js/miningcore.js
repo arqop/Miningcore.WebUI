@@ -37,7 +37,15 @@ if (API.substring(API.length-1) != "/")
 	API = API + "/";
 	console.log('Corrected API, does not end with / -> New API : ', API);
 } 
-var stratumAddress = window.location.hostname;           				// Stratum address is:  domain.com
+var stratumAddress = window.location.hostname;
+
+var auxPowParents = {
+  "ixcoin-auxiliary-pplns": { pool: "bitcoin-ixcoin-merged-pplns", name: "Bitcoin", parameter: "ixc" },
+  "terracoin-auxiliary-pplns": { pool: "bitcoin-ixcoin-merged-pplns", name: "Bitcoin", parameter: "trc" },
+  "unobtanium-auxiliary-pplns": { pool: "bitcoin-ixcoin-merged-pplns", name: "Bitcoin", parameter: "uno" },
+  "namecoin-auxiliary-pplns": { pool: "bitcoin-ixcoin-merged-pplns", name: "Bitcoin", parameter: "nmc" },
+  "mydogecoin-auxiliary-pplns": { pool: "zetacoin-scrypt-pplns", name: "Zetacoin", parameter: "mydoge" }
+};           				// Stratum address is:  domain.com
 
 
 
@@ -88,6 +96,12 @@ function loadIndex() {
   {
     currentPage ="index";
   }
+  if (currentPage !== "stats") {
+    clearInterval(statsRefreshTimer);
+    clearInterval(statsChartRefreshTimer);
+  }
+  if (currentPage !== "dashboard") clearInterval(dashboardRefreshTimer);
+
   if (currentPool && currentPage) {
     loadNavigation();
     $(".main-index").hide();
@@ -158,72 +172,47 @@ function loadHomePage() {
   console.log('Loading home page content');
   return $.ajax(API + "pools")
     .done(function(data) {
-      const poolCoinCardTemplate = $(".index-coin-card-template").html();
-	  //const poolCoinTableTemplate = "";  //$(".index-coin-table-template").html();
-	  
-	  var poolCoinTableTemplate = "";
-		
+      var poolCoinTableTemplate = "";
       $.each(data.pools, function(index, value) {
- 
-        var coinLogo = "<img class='coinimg' src='img/coin/icon/" + value.coin.type.toLowerCase() + ".png' />";
-		var coinName = value.coin.name;
-		if (typeof coinName === "undefined" || coinName === null) {coinName = value.coin.type;} 
-        		
-		poolCoinTableTemplate += "<tr class='coin-table-row' href='#" + value.id + "'>";
-		poolCoinTableTemplate += "<td class='coin'><a href='#" + value.id + "'<span>" + coinLogo + coinName + " (" + value.coin.type.toUpperCase() + ") </span></a></td>";
-		poolCoinTableTemplate += "<td class='algo'>" + value.coin.algorithm + "</td>";
-		poolCoinTableTemplate += "<td class='miners'>" + value.poolStats.connectedMiners + "</td>";
-		poolCoinTableTemplate += "<td class='pool-hash'>" + _formatter(value.poolStats.poolHashrate, 5, "H/s") + "</td>";
-		poolCoinTableTemplate += "<td class='fee'>" + value.poolFeePercent + " %</td>";
-		poolCoinTableTemplate += "<td class='net-hash'>" + _formatter(value.networkStats.networkHashrate, 5, "H/s") + "</td>";
-		poolCoinTableTemplate += "<td class='net-diff'>" + _formatter(value.networkStats.networkDifficulty, 5, "") + "</td>";
-		poolCoinTableTemplate += "<td class='card-btn col-hide'>Go Mine " + coinLogo + coinName + "</td>";
-		poolCoinTableTemplate += "</tr>";
-      });
+        var coinLogo = "<img class='coinimg' src='img/coin/icon/" + value.coin.type.toLowerCase() + ".png' onerror=\"this.onerror=null;this.src='img/coin/icon/generic.png';\" alt='' />";
+        var coinName = value.coin.name || value.coin.type;
+        var auxParent = auxPowParents[value.id];
+        var routeLabel = auxParent ? "AuxPoW via " + auxParent.name : "Direct";
+        var routeHref = auxParent ? "#" + auxParent.pool + "/connect" : "#" + value.id + "/connect";
+        var routeAction = auxParent ? "Connect via " + auxParent.name : "Connect";
 
-      //if (poolList.length > 0) {
-       	$(".pool-coin-table").html(poolCoinTableTemplate);
-      //}
-	  	  
-	  $(document).ready(function() {
-        $('#pool-coins tr').click(function() {
-          var href = $(this).find("a").attr("href");
-          if(href) {
-            window.location = href;
-          }
-        });
+        poolCoinTableTemplate += "<tr class='coin-table-row'>";
+        poolCoinTableTemplate += "<td class='coin'><a href='#" + value.id + "/stats'>" + coinLogo + coinName + " (" + value.coin.type.toUpperCase() + ")</a><br><small>" + routeLabel + "</small></td>";
+        poolCoinTableTemplate += "<td class='algo'>" + value.coin.algorithm + "</td>";
+        poolCoinTableTemplate += "<td class='miners'>" + value.poolStats.connectedMiners + "</td>";
+        poolCoinTableTemplate += "<td class='pool-hash'>" + _formatter(value.poolStats.poolHashrate, 5, "H/s") + "</td>";
+        poolCoinTableTemplate += "<td class='fee'>" + value.poolFeePercent + " %</td>";
+        poolCoinTableTemplate += "<td class='net-hash'>" + _formatter(value.networkStats.networkHashrate, 5, "H/s") + "</td>";
+        poolCoinTableTemplate += "<td class='net-diff'>" + _formatter(value.networkStats.networkDifficulty, 5, "") + "</td>";
+        poolCoinTableTemplate += "<td class='card-btn col-hide'><a class='btn btn-primary' href='" + routeHref + "'>" + routeAction + "</a></td>";
+        poolCoinTableTemplate += "</tr>";
       });
-	  
+      $(".pool-coin-table").html(poolCoinTableTemplate);
     })
     .fail(function() {
-      var poolCoinTableTemplate = "";
-	  
-	  poolCoinTableTemplate += "<tr><td colspan='8'> ";
-	  poolCoinTableTemplate += "<div class='alert alert-warning'>"
-		poolCoinTableTemplate += "	<h4><i class='fas fa-exclamation-triangle'></i> Warning!</h4>";
-		poolCoinTableTemplate += "	<hr>";
-		poolCoinTableTemplate += "	<p>The pool is currently down for maintenance.</p>";
-		poolCoinTableTemplate += "	<p>Please try again later.</p>";
-	  poolCoinTableTemplate += "</div>"
-	  poolCoinTableTemplate += "</td></tr>";
-	  
-	  $(".pool-coin-table").html(poolCoinTableTemplate);
-	  
+      $(".pool-coin-table").html("<tr><td colspan='8'><div class='alert alert-warning'><h4><i class='fas fa-exclamation-triangle'></i> Pool unavailable</h4><p>Pool data could not be loaded. Please try again later.</p></div></td></tr>");
     });
 }
 
-
 // Load STATS page content
+var statsRefreshTimer;
+var statsChartRefreshTimer;
 function loadStatsPage() {
-  //clearInterval();
-  setInterval(
+  clearInterval(statsRefreshTimer);
+  clearInterval(statsChartRefreshTimer);
+  statsRefreshTimer = setInterval(
     (function load() {
       loadStatsData();
       return load;
     })(),
     60000
   );
-  setInterval(
+  statsChartRefreshTimer = setInterval(
     (function load() {
       loadStatsChart();
       return load;
@@ -234,30 +223,32 @@ function loadStatsPage() {
 
 
 // Load DASHBOARD page content
+var dashboardRefreshTimer;
 function loadDashboardPage() {
   function render() {
-    //clearInterval();
-    setInterval(
-      (function load() {
-        loadDashboardData($("#walletAddress").val());
-        loadDashboardWorkerList($("#walletAddress").val());
-        loadDashboardChart($("#walletAddress").val());
-        return load;
-      })(),
-      60000
-    );
+    var refresh = function() {
+      var address = $("#walletAddress").val();
+      if (!address) return;
+      loadDashboardData(address);
+      loadDashboardWorkerList(address);
+      loadDashboardChart(address);
+    };
+    clearInterval(dashboardRefreshTimer);
+    refresh();
+    dashboardRefreshTimer = setInterval(refresh, 60000);
   }
   var walletQueryString = window.location.hash.split(/[#/?]/)[3];
   if (walletQueryString) {
     var wallet = window.location.hash.split(/[#/?]/)[3].replace("address=", "");
     if (wallet) {
-      $(walletAddress).val(wallet);
+      $("#walletAddress").val(wallet);
       localStorage.setItem(currentPool + "-walletAddress", wallet);
       render();
     }
   }
   if (localStorage[currentPool + "-walletAddress"]) {
     $("#walletAddress").val(localStorage[currentPool + "-walletAddress"]);
+    if (!walletQueryString) render();
   }
 }
 
@@ -326,7 +317,7 @@ function loadBlocksPage() {
           }
           var status = value.status;
           blockList += "<td>" + status + "</td>";
-          blockList += "<td>" + _formatter(value.reward, 5, "") + "</td>";
+          blockList += "<td>" + (value.status === "pending" && !value.reward ? "Maturing" : _formatter(value.reward, 5, "")) + "</td>";
           blockList += "<td><div class='c100 small p" + Math.round(value.confirmationProgress * 100) + "'><span>" + Math.round(value.confirmationProgress * 100) + "%</span><div class='slice'><div class='bar'></div><div class='fill'></div></div></div></td>";
           blockList += "</tr>";
         });
@@ -386,86 +377,82 @@ function loadPaymentsPage() {
 function loadConnectPage() {
   return $.ajax(API + "pools")
     .done(function(data) {
-      var connectPoolConfig = "";
-      $.each(data.pools, function(index, value) {
-        if (currentPool === value.id) {
-			
-			defaultPort = Object.keys(value.ports)[0];
-        	coinName = value.coin.name;
-			coinType = value.coin.type.toLowerCase();
-			algorithm = value.coin.algorithm;
-			
-			// Connect Pool config table
-			connectPoolConfig += "<tr><td>Crypto Coin name</td><td>" + coinName + " (" + value.coin.type + ") </td></tr>";
-			//connectPoolConfig += "<tr><td>Coin Family line </td><td>" + value.coin.family + "</td></tr>";
-			connectPoolConfig += "<tr><td>Coin Algorithm</td><td>" + value.coin.algorithm + "</td></tr>";
-			connectPoolConfig += '<tr><td>Pool Wallet</td><td><a href="' + value.addressInfoLink + '" target="_blank">' + value.address.substring(0, 12) + " &hellip; " + value.address.substring(value.address.length - 12) + "</a></td></tr>";
-			connectPoolConfig += "<tr><td>Payout Scheme</td><td>" + value.paymentProcessing.payoutScheme + "</td></tr>";
-			connectPoolConfig += "<tr><td>Minimum Payment</td><td>" + value.paymentProcessing.minimumPayment + " " + value.coin.type + "</td></tr>";
-			if (typeof value.paymentProcessing.minimumPaymentToPaymentId !== "undefined") {
-				connectPoolConfig += "<tr><td>Minimum Payout (to Exchange)</td><td>" + value.paymentProcessing.minimumPaymentToPaymentId + "</td></tr>";
-			}
-			connectPoolConfig += "<tr><td>Pool Fee</td><td>" + value.poolFeePercent + "%</td></tr>";
-			$.each(value.ports, function(port, options) {
-				connectPoolConfig += "<tr><td>stratum+tcp://" + coinType + "." + stratumAddress + ":" + port + "</td><td>";
-				if (typeof options.varDiff !== "undefined" && options.varDiff != null) {
-					connectPoolConfig += "Difficulty Variable / " + options.varDiff.minDiff + " &harr; ";
-					if (typeof options.varDiff.maxDiff === "undefined" || options.varDiff.maxDiff == null) {
-						connectPoolConfig += "&infin; ";
-					} else {
-						connectPoolConfig += options.varDiff.maxDiff;
-					}
-				} else {
-					connectPoolConfig += "Difficulty Static / " + options.difficulty ;
-				}
-				connectPoolConfig += "</td></tr>";
-			});
- 
+      var pool = data.pools.find(function(item) { return currentPool === item.id; });
+      if (!pool) {
+        $("#connectPoolConfig").html("<tr><td colspan='2'>Pool configuration not found.</td></tr>");
+        $("#miner-config").html("");
+        return;
+      }
+
+      var coinName = pool.coin.name || pool.coin.type;
+      var coinType = pool.coin.type.toLowerCase();
+      var algorithm = pool.coin.algorithm;
+      var ports = pool.ports || {};
+      var defaultPort = Object.keys(ports)[0];
+      var parent = auxPowParents[pool.id];
+      var config = "";
+      config += "<tr><td>Coin</td><td>" + coinName + " (" + pool.coin.type + ")</td></tr>";
+      config += "<tr><td>Algorithm</td><td>" + algorithm + "</td></tr>";
+      config += "<tr><td>Pool wallet</td><td><a href='" + pool.addressInfoLink + "' target='_blank' rel='noopener'>" + pool.address.substring(0, 12) + " &hellip; " + pool.address.slice(-12) + "</a></td></tr>";
+      config += "<tr><td>Payout scheme</td><td>" + pool.paymentProcessing.payoutScheme + "</td></tr>";
+      config += "<tr><td>Minimum payment</td><td>" + pool.paymentProcessing.minimumPayment + " " + pool.coin.type + "</td></tr>";
+      config += "<tr><td>Pool fee</td><td>" + pool.poolFeePercent + "%</td></tr>";
+
+      if (parent) {
+        var parentPool = data.pools.find(function(item) { return item.id === parent.pool; });
+        var parentPort = parentPool && Object.keys(parentPool.ports || {})[0];
+        var parentEndpoint = parentPort ? "stratum+tcp://" + stratumAddress + ":" + parentPort : "parent pool";
+        config += "<tr><td>Mining route</td><td>AuxPoW reward through " + parent.name + "</td></tr>";
+        config += "<tr><td>Miner endpoint</td><td><a href='#" + parent.pool + "/connect'>" + parentEndpoint + "</a></td></tr>";
+        $("#auxpowNotice").html("<strong>AuxPoW reward only:</strong> You cannot mine " + coinName + " directly on a separate port. Mine on " + parent.name + " and add <code>" + parent.parameter + "=YOUR_" + pool.coin.type.toUpperCase() + "_ADDRESS</code> to the miner password to receive this child coin's reward. Omit that parameter to opt out; the reward remains in the pool wallet.").show();
+        $("#miner-config").html("");
+      } else if (defaultPort) {
+        if (pool.id === "bitcoin-ixcoin-merged-pplns") {
+          $("#auxpowNotice").html("<strong>Bitcoin AuxPoW payouts:</strong> You can receive child-coin rewards while mining Bitcoin. Add one or more comma-separated address parameters to the miner password: <code>ixc=ADDRESS,trc=ADDRESS,uno=ADDRESS,nmc=ADDRESS</code>. Any child coin omitted is opted out and its reward stays in the pool wallet.").show();
+        } else if (pool.id === "zetacoin-scrypt-pplns") {
+          $("#auxpowNotice").html("<strong>Mydogecoin AuxPoW payout:</strong> Mine Zetacoin here and add <code>mydoge=ADDRESS</code> to the miner password to receive Mydogecoin rewards. Omit it to opt out; the reward stays in the pool wallet.").show();
+        } else {
+          $("#auxpowNotice").hide().empty();
         }
-      });
-      connectPoolConfig += "</tbody>";
-      $("#connectPoolConfig").html(connectPoolConfig);
-	  
-	  
-	  // Connect Miner config 
-	  $("#miner-config").html("");
-      $("#miner-config").load("poolconfig/" + coinType + ".html",
-        function( response, status, xhr ) {
-          if ( status == "error" ) {
-			$("#miner-config").load("poolconfig/default.html",
-			  function(responseText){
-				var config = $("#miner-config")
-                .html()
-				.replace(/{{ stratumAddress }}/g, coinType + "." + stratumAddress + ":" + defaultPort)
-				.replace(/{{ coinName }}/g, coinName)
-				.replace(/{{ aglorithm }}/g, algorithm);
-				$(this).html(config);  
-			  }
-			);
-		  } else {
-			var config = $("#miner-config")
-            .html()
-            .replace(/{{ stratumAddress }}/g, coinType + "." + stratumAddress + ":" + defaultPort)
-			.replace(/{{ coinName }}/g, coinName)
-			.replace(/{{ aglorithm }}/g, algorithm);
-            $(this).html(config);
-		  }
-        }
-      );
+        config += "<tr><td>Mining endpoint</td><td>stratum+tcp://" + stratumAddress + ":" + defaultPort + "</td></tr>";
+        $.each(ports, function(port, options) {
+          config += "<tr><td>Port " + port + "</td><td>";
+          if (options.varDiff) {
+            config += "Variable difficulty / " + options.varDiff.minDiff + " &harr; " + (options.varDiff.maxDiff == null ? "&infin;" : options.varDiff.maxDiff);
+          } else {
+            config += "Static difficulty / " + options.difficulty;
+          }
+          config += "</td></tr>";
+        });
+        var endpoint = stratumAddress + ":" + defaultPort;
+        $("#miner-config").html("").load("poolconfig/" + coinType + ".html", function(response, status) {
+          if (status === "error") {
+            $("#miner-config").load("poolconfig/default.html", function() {
+              var template = $(this).html()
+                .replace(/{{ stratumAddress }}/g, endpoint)
+                .replace(/{{ coinName }}/g, coinName)
+                .replace(/{{ aglorithm }}/g, algorithm);
+              $(this).html(template);
+            });
+          } else {
+            var template = $(this).html()
+              .replace(/{{ stratumAddress }}/g, endpoint)
+              .replace(/{{ coinName }}/g, coinName)
+              .replace(/{{ aglorithm }}/g, algorithm);
+            $(this).html(template);
+          }
+        });
+      } else {
+        $("#auxpowNotice").hide().empty();
+        config += "<tr><td>Mining route</td><td>No direct mining port is configured for this coin.</td></tr>";
+        $("#miner-config").html("<div class='alert alert-warning'>This coin currently has no direct Stratum port.</div>");
+      }
+      $("#connectPoolConfig").html(config);
     })
     .fail(function() {
-      $.notify(
-        {
-          message: "Error: No response from API.<br>(loadConnectConfig)"
-        },
-        {
-          type: "danger",
-          timer: 3000
-        }
-      );
+      $.notify({ message: "Error: No response from API.<br>(loadConnectConfig)" }, { type: "danger", timer: 3000 });
     });
 }
-
 
 // Dashboard - load wallet stats
 function loadWallet() {
@@ -708,8 +695,8 @@ function loadDashboardWorkerList(walletAddress) {
   return $.ajax(API + "pools/" + currentPool + "/miners/" + walletAddress)
     .done(function(data) {
       var workerList = "";
+      var workerCount = 0;
       if (data.performance) {
-        var workerCount = 0;
         $.each(data.performance.workers, function(index, value) {
           workerCount++;
           workerList += "<tr>";
@@ -724,8 +711,9 @@ function loadDashboardWorkerList(walletAddress) {
             "<td>" + _formatter(value.sharesPerSecond, 5, "S/s") + "</td>";
           workerList += "</tr>";
         });
-      } else {
-        workerList += '<tr><td colspan="4">None</td></tr>';
+      }
+      if (workerCount === 0) {
+        workerList = '<tr><td colspan="4">No workers found</td></tr>';
       }
       $("#workerCount").text(workerCount);
       $("#workerList").html(workerList);
@@ -844,6 +832,13 @@ function loadNavigation() {
 		.replace(/{{ coinLogo }}/g, coinLogo)
 		.replace(/{{ coinName }}/g, coinName)
       $(".sidebar-wrapper").html(sidebarList);
+
+      var auxParent = auxPowParents[currentPool];
+      if (auxParent) {
+        $("#poolAuxpowNotice").html("<strong>AuxPoW reward:</strong> " + coinName + " is earned by mining on " + auxParent.name + ". This coin has no separate miner port. <a href='#" + auxParent.pool + "/connect'>View the " + auxParent.name + " connection details</a>.").show();
+      } else {
+        $("#poolAuxpowNotice").hide().empty();
+      }
   
       $("a.link").each(function() {
 	    if (localStorage[currentPool + "-walletAddress"] && this.href.indexOf("/dashboard") > 0)
