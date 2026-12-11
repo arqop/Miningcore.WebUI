@@ -1,1 +1,3 @@
 Icons: https://github.com/Mibew/cryptocurrency-icons (32px assets; MIT license)
+
+MyDoge: https://github.com/mydogecoin-project/mydogecoin/blob/master/src/qt/res/icons/mydogecoin.png (MIT; see MYDOGE-ICON-LICENSE-MIT.txt)
