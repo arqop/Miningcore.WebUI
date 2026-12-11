@@ -68,6 +68,8 @@ html,body{background:var(--paper)!important;color:var(--ink)!important;font-fami
 .route-connect-auxpow:hover{background:linear-gradient(125deg,#285cff,#ef39b7)!important;color:#fff!important;box-shadow:2px 2px 0 #25ddce!important}
 :root[data-theme=dark] #pool-coins>tbody>tr.direct-route>td{background:#183e31!important}
 :root[data-theme=dark] #pool-coins>tbody>tr.auxpow-route>td{background:#302044!important}
+:root[data-theme=dark] #pool-coins.table-hover>tbody>tr.direct-route:hover>td{background:#23695d!important;color:#fff!important}
+:root[data-theme=dark] #pool-coins.table-hover>tbody>tr.auxpow-route:hover>td{background:#583786!important;color:#fff!important}
 :root[data-theme=dark] .route-pill{border-color:#f5f0df;box-shadow:2px 2px 0 #f5f0df}
 :root[data-theme=dark] .route-pill-direct{background:#f4e653;color:#111!important}
 :root[data-theme=dark] .route-pill-auxpow{background:#a65cff;color:#160d24!important}
