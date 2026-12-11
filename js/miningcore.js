@@ -177,19 +177,20 @@ function loadHomePage() {
         var coinLogo = "<img class='coinimg' src='img/coin/icon/" + value.coin.type.toLowerCase() + ".png' onerror=\"this.onerror=null;this.src='img/coin/icon/generic.png';\" alt='' />";
         var coinName = value.coin.name || value.coin.type;
         var auxParent = auxPowParents[value.id];
-        var routeLabel = auxParent ? "AuxPoW via " + auxParent.name : "Direct";
+        var routeKind = auxParent ? "auxpow" : "direct";
+        var routeLabel = auxParent ? "MERGED REWARD · VIA " + auxParent.name : "DIRECT MINING · OWN POOL";
         var routeHref = auxParent ? "#" + auxParent.pool + "/connect" : "#" + value.id + "/connect";
         var routeAction = auxParent ? "Connect via " + auxParent.name : "Connect";
 
-        poolCoinTableTemplate += "<tr class='coin-table-row'>";
-        poolCoinTableTemplate += "<td class='coin'><a href='#" + value.id + "/stats'>" + coinLogo + coinName + " (" + value.coin.type.toUpperCase() + ")</a><br><small>" + routeLabel + "</small></td>";
+        poolCoinTableTemplate += "<tr class='coin-table-row " + routeKind + "-route'>";
+        poolCoinTableTemplate += "<td class='coin'><a href='#" + value.id + "/stats'>" + coinLogo + coinName + " (" + value.coin.type.toUpperCase() + ")</a><br><span class='route-pill route-pill-" + routeKind + "'>" + routeLabel + "</span></td>";
         poolCoinTableTemplate += "<td class='algo'>" + value.coin.algorithm + "</td>";
         poolCoinTableTemplate += "<td class='miners'>" + value.poolStats.connectedMiners + "</td>";
         poolCoinTableTemplate += "<td class='pool-hash'>" + _formatter(value.poolStats.poolHashrate, 5, "H/s") + "</td>";
         poolCoinTableTemplate += "<td class='fee'>" + value.poolFeePercent + " %</td>";
         poolCoinTableTemplate += "<td class='net-hash'>" + _formatter(value.networkStats.networkHashrate, 5, "H/s") + "</td>";
         poolCoinTableTemplate += "<td class='net-diff'>" + _formatter(value.networkStats.networkDifficulty, 5, "") + "</td>";
-        poolCoinTableTemplate += "<td><a class='btn btn-primary' href='" + routeHref + "'>" + routeAction + "</a></td>";
+        poolCoinTableTemplate += "<td><a class='btn route-connect route-connect-" + routeKind + "' href='" + routeHref + "'><span class='route-connect-kicker'>" + (auxParent ? "MERGE MINE" : "DIRECT") + "</span><span class='route-connect-label'>" + routeAction + "</span></a></td>";
         poolCoinTableTemplate += "</tr>";
       });
       $(".pool-coin-table").html(poolCoinTableTemplate);

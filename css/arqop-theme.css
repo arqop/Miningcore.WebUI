@@ -49,4 +49,29 @@ html,body{background:var(--paper)!important;color:var(--ink)!important;font-fami
 :root[data-theme=dark] .info-box-icon.bg-yellow{background:#65561b!important;color:#fff2ac!important}
 :root[data-theme=dark] .info-box-icon.bg-red{background:#7d315c!important;color:#ffe5f2!important}
 :root[data-theme=dark] .info-box-icon.bg-green{background:#245b4c!important;color:#d6fff4!important}
+/* Direct ports and merged rewards get loud, distinct route treatments. */
+#pool-coins>tbody>tr.direct-route>td{background:#e5f6dc!important}
+#pool-coins>tbody>tr.auxpow-route>td{background:#f4e7ff!important}
+#pool-coins>tbody>tr.direct-route>td:first-child{border-left:9px solid #ff4d46!important}
+#pool-coins>tbody>tr.auxpow-route>td:first-child{border-left:9px solid #8a42f5!important}
+.route-pill{display:inline-flex;align-items:center;margin-top:7px;padding:5px 8px;border:2px solid #171717;border-radius:3px;font-size:10px;line-height:1.15;font-weight:950;letter-spacing:.055em;box-shadow:2px 2px 0 #171717}
+.route-pill-direct{background:#ffe94a;color:#171717!important}
+.route-pill-auxpow{background:#672ee8;color:#fff!important}
+.route-connect{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:168px;padding:9px 13px!important;border:3px solid #171717!important;border-radius:4px!important;text-align:center;text-decoration:none!important;transition:transform .13s,filter .13s!important}
+.route-connect-kicker{font-size:9px;line-height:1;font-weight:1000;letter-spacing:.12em}
+.route-connect-label{font-size:14px;line-height:1.15;font-weight:950;white-space:normal}
+.route-connect-direct{background:#ff5149!important;color:#171717!important;box-shadow:5px 5px 0 #ffe74a!important}
+.route-connect-auxpow{background:linear-gradient(125deg,#6037ed,#c72dd7)!important;color:#fff!important;border-color:#171717!important;box-shadow:5px 5px 0 #25ddce!important}
+.route-connect:hover{transform:translate(3px,3px) rotate(-1deg)!important;filter:saturate(1.25)!important;text-decoration:none!important}
+.route-connect-direct:hover{background:#ff752f!important;color:#171717!important;box-shadow:2px 2px 0 #ffe74a!important}
+.route-connect-auxpow:hover{background:linear-gradient(125deg,#285cff,#ef39b7)!important;color:#fff!important;box-shadow:2px 2px 0 #25ddce!important}
+:root[data-theme=dark] #pool-coins>tbody>tr.direct-route>td{background:#183e31!important}
+:root[data-theme=dark] #pool-coins>tbody>tr.auxpow-route>td{background:#302044!important}
+:root[data-theme=dark] .route-pill{border-color:#f5f0df;box-shadow:2px 2px 0 #f5f0df}
+:root[data-theme=dark] .route-pill-direct{background:#f4e653;color:#111!important}
+:root[data-theme=dark] .route-pill-auxpow{background:#a65cff;color:#160d24!important}
+:root[data-theme=dark] .route-connect{border-color:#f5f0df!important}
+:root[data-theme=dark] .route-connect-direct{background:#ff6458!important;color:#17110d!important;box-shadow:5px 5px 0 #f4e653!important}
+:root[data-theme=dark] .route-connect-auxpow{background:linear-gradient(125deg,#744bff,#e33fca)!important;color:#fff!important;box-shadow:5px 5px 0 #25ddce!important}
+@media(max-width:767px){.route-connect{min-width:128px;padding:7px 8px!important}.route-connect-label{font-size:12px}.route-pill{font-size:8px;padding:4px 6px}}
 @media(max-width:767px){.main-index-header .navbar,.main-header .navbar{padding:0 10px;gap:7px;min-height:58px}.header-text{font-size:11px!important;max-width:calc(100vw - 155px);white-space:normal;line-height:1.2}.navbar-custom-menu{flex:none}.theme-toggle{gap:4px;margin:5px 2px;padding:7px 8px;font-size:7px}.content{padding:0 12px 20px!important}.content-header{padding:20px 14px 10px!important}.table-responsive{border:0!important}}
