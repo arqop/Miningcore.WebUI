@@ -47,6 +47,27 @@ var auxPowParents = {
   "mydogecoin-auxiliary-pplns": { pool: "zetacoin-scrypt-pplns", name: "Zetacoin", parameter: "mydoge" }
 };           				// Stratum address is:  domain.com
 
+// Chainz currently provides explorers for these pool daemons.
+var chainzCoins = {
+  "auroracoin-sha256-pplns": "aur",
+  "ixcoin-auxiliary-pplns": "ixc",
+  "unobtanium-auxiliary-pplns": "uno",
+  "zetacoin-scrypt-pplns": "zet"
+};
+
+function chainzExplorerUrl(poolId) {
+  var slug = chainzCoins[poolId];
+  return slug ? "https://chainz.cryptoid.info/" + slug + "/" : "";
+}
+
+function blockExplorerUrl(poolId, height, fallbackUrl) {
+  var explorerUrl = chainzExplorerUrl(poolId);
+  if (explorerUrl && height !== undefined && height !== null) {
+    return explorerUrl + "block.dws?" + encodeURIComponent(height) + ".htm";
+  }
+  return fallbackUrl || "";
+}
+
 
 
 
@@ -181,9 +202,11 @@ function loadHomePage() {
         var routeLabel = auxParent ? "MERGED REWARD · VIA " + auxParent.name : "DIRECT MINING · OWN POOL";
         var routeHref = auxParent ? "#" + auxParent.pool + "/connect" : "#" + value.id + "/connect";
         var routeAction = auxParent ? "Connect via " + auxParent.name : "Connect";
+        var explorerUrl = chainzExplorerUrl(value.id);
+        var explorerLink = explorerUrl ? " <a class='coin-explorer-link' href='" + explorerUrl + "' target='_blank' rel='noopener noreferrer'>Chainz ↗</a>" : "";
 
         poolCoinTableTemplate += "<tr class='coin-table-row " + routeKind + "-route'>";
-        poolCoinTableTemplate += "<td class='coin'><a href='#" + value.id + "/stats'>" + coinLogo + coinName + " (" + value.coin.type.toUpperCase() + ")</a><br><span class='route-pill route-pill-" + routeKind + "'>" + routeLabel + "</span></td>";
+        poolCoinTableTemplate += "<td class='coin'><a href='#" + value.id + "/stats'>" + coinLogo + coinName + " (" + value.coin.type.toUpperCase() + ")</a>" + explorerLink + "<br><span class='route-pill route-pill-" + routeKind + "'>" + routeLabel + "</span></td>";
         poolCoinTableTemplate += "<td class='algo'>" + value.coin.algorithm + "</td>";
         poolCoinTableTemplate += "<td class='miners'>" + value.poolStats.connectedMiners + "</td>";
         poolCoinTableTemplate += "<td class='pool-hash'>" + _formatter(value.poolStats.poolHashrate, 5, "H/s") + "</td>";
@@ -310,7 +333,8 @@ function loadBlocksPage() {
 
           blockList += "<tr>";
           blockList += "<td>" + createDate + "</td>";
-          blockList += "<td><a href='" + value.infoLink + "' target='_blank'>" + value.blockHeight + "</a></td>";
+          var explorerUrl = blockExplorerUrl(currentPool, value.blockHeight, value.infoLink);
+          blockList += "<td>" + (explorerUrl ? "<a href='" + explorerUrl + "' target='_blank' rel='noopener noreferrer'>" + value.blockHeight + "</a>" : value.blockHeight) + "</td>";
           if (typeof value.effort !== "undefined") {
             blockList += "<td class='" + effortClass + "'>" + effort + "%</td>";
           } else {
