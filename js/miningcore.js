@@ -195,7 +195,25 @@ function loadHomePage() {
   return $.ajax(API + "pools")
     .done(function(data) {
       var poolCoinTableTemplate = "";
-      $.each(data.pools, function(index, value) {
+      var pools = data.pools.slice();
+      function poolCoinName(pool) {
+        return pool.coin.name || pool.coin.type;
+      }
+      pools.sort(function(left, right) {
+        var leftParent = auxPowParents[left.id];
+        var rightParent = auxPowParents[right.id];
+        var leftGroup = leftParent ? leftParent.name : poolCoinName(left);
+        var rightGroup = rightParent ? rightParent.name : poolCoinName(right);
+        var groupOrder = leftGroup.localeCompare(rightGroup);
+        if (groupOrder !== 0) return groupOrder;
+
+        // Keep each directly mineable parent first, followed by its children alphabetically.
+        var leftIsParent = !leftParent || leftParent.pool === left.id;
+        var rightIsParent = !rightParent || rightParent.pool === right.id;
+        if (leftIsParent !== rightIsParent) return leftIsParent ? -1 : 1;
+        return poolCoinName(left).localeCompare(poolCoinName(right));
+      });
+      $.each(pools, function(index, value) {
         var coinLogo = "<img class='coinimg' src='img/coin/icon/" + value.coin.type.toLowerCase() + ".png' onerror=\"this.onerror=null;this.src='img/coin/icon/generic.png';\" alt='' />";
         var coinName = value.coin.name || value.coin.type;
         var auxParent = auxPowParents[value.id];
