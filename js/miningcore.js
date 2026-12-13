@@ -44,7 +44,8 @@ var auxPowParents = {
   "terracoin-auxiliary-pplns": { pool: "bitcoin-ixcoin-merged-pplns", name: "Bitcoin", parameter: "trc" },
   "unobtanium-auxiliary-pplns": { pool: "bitcoin-ixcoin-merged-pplns", name: "Bitcoin", parameter: "uno" },
   "namecoin-auxiliary-pplns": { pool: "bitcoin-ixcoin-merged-pplns", name: "Bitcoin", parameter: "nmc" },
-  "mydogecoin-auxiliary-pplns": { pool: "zetacoin-scrypt-pplns", name: "Zetacoin", parameter: "mydoge" }
+  "mydogecoin-auxiliary-pplns": { pool: "zetacoin-scrypt-pplns", name: "Zetacoin", parameter: "mydoge" },
+  "worldcoin-auxiliary-pplns": { pool: "zetacoin-scrypt-pplns", name: "Zetacoin", parameter: "wdc" }
 };           				// Stratum address is:  domain.com
 
 // Chainz currently provides explorers for these pool daemons.
@@ -434,7 +435,7 @@ function loadConnectPage() {
         if (pool.id === "bitcoin-ixcoin-merged-pplns") {
           $("#auxpowNotice").html("<strong>Bitcoin AuxPoW payouts:</strong> You can receive child-coin rewards while mining Bitcoin. Add one or more comma-separated address parameters to the miner password: <code>ixc=ADDRESS,trc=ADDRESS,uno=ADDRESS,nmc=ADDRESS</code>. Any child coin omitted is opted out and its reward stays in the pool wallet.").show();
         } else if (pool.id === "zetacoin-scrypt-pplns") {
-          $("#auxpowNotice").html("<strong>Mydogecoin AuxPoW payout:</strong> Mine Zetacoin here and add <code>mydoge=ADDRESS</code> to the miner password to receive Mydogecoin rewards. Omit it to opt out; the reward stays in the pool wallet.").show();
+          $("#auxpowNotice").html("<strong>Zetacoin AuxPoW payouts:</strong> Mine Zetacoin here. Add <code>mydoge=ADDRESS</code> for Mydogecoin and/or <code>wdc=ADDRESS</code> for Worldcoin rewards. Omit either parameter to opt out of that child reward; it stays in the pool wallet.").show();
         } else {
           $("#auxpowNotice").hide().empty();
         }

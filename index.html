@@ -191,7 +191,7 @@ Apply one or more of the following classes to get the desired effect
 				<div class="card card-shadow card-body">
 					<center><h5>Welcome to the ARQOP Mining Pool</h5></center>
 					<hr>
-					<p>Mine directly on Bitcoin, Zetacoin, or Auroracoin. AuxPoW coins are merged-mined through their parent pool and do not have their own miner ports. Connect to Bitcoin to earn Bitcoin and any AuxPoW rewards you opt into, or connect to Zetacoin for Zetacoin and Mydogecoin rewards.</p>
+					<p>Mine directly on Bitcoin, Zetacoin, or Auroracoin. AuxPoW coins are merged-mined through their parent pool and do not have their own miner ports. Connect to Bitcoin to earn Bitcoin and any AuxPoW rewards you opt into, or connect to Zetacoin for Zetacoin, Mydogecoin, and Worldcoin rewards.</p>
 					</br>
 				</div>
 			</div>
@@ -709,11 +709,11 @@ Apply one or more of the following classes to get the desired effect
                       <h4>Do I need to register?</h4>
                       <p>No account is needed. Enter your payout address as the miner username and submit shares; the pool tracks your work by that address.</p>
                       <h4>Which coins can I mine directly?</h4>
-                      <p>Only coins with a Stratum port listed on their Connect page can be mined directly. AuxPoW coins are merged-mined through their parent pool: Bitcoin for IXCoin, Terracoin, Unobtanium, and Namecoin; Zetacoin for Mydogecoin. AuxPoW coins have no separate miner ports.</p>
+                      <p>Only coins with a Stratum port listed on their Connect page can be mined directly. AuxPoW coins are merged-mined through their parent pool: Bitcoin for IXCoin, Terracoin, Unobtanium, and Namecoin; Zetacoin for Mydogecoin and Worldcoin. AuxPoW coins have no separate miner ports.</p>
                       <h4>How do I opt into an AuxPoW reward?</h4>
-                      <p>Mine on the parent pool and add the child coin payout address to your miner password, such as <code>ixc=ADDRESS</code> or <code>mydoge=ADDRESS</code>. Combine multiple Bitcoin AuxPoW payouts with comma-separated parameters. If you omit a child coin parameter, that child reward stays in the pool wallet.</p>
+                      <p>Mine on the parent pool and add the child coin payout address to your miner password, such as <code>ixc=ADDRESS</code>, <code>mydoge=ADDRESS</code>, or <code>wdc=ADDRESS</code>. Combine multiple AuxPoW payout parameters with commas. If you omit a child coin parameter, that child reward stays in the pool wallet.</p>
                       <h4>How are rewards paid?</h4>
-                      <p>Bitcoin uses SOLO for its direct block reward. Bitcoin AuxPoW children use PPLNS; Zetacoin and its Mydogecoin child use PPLNS; Auroracoin uses PPLNS. After a block matures, the pool calculates eligible rewards and pays balances according to each coin's minimum payout and configured schedule. The pool fee is shown on each coin's stats page.</p>
+                      <p>Bitcoin uses SOLO for its direct block reward. Bitcoin AuxPoW children use PPLNS; Zetacoin and its Mydogecoin and Worldcoin children use PPLNS; Auroracoin uses PPLNS. After a block matures, the pool calculates eligible rewards and pays balances according to each coin's minimum payout and configured schedule. The pool fee is shown on each coin's stats page.</p>
                       <h4>Why is my balance still zero?</h4>
                       <p>Balances are credited after a pool-found block matures and the pool processes the reward. Small pools can take a while to find blocks. AuxPoW rewards also require the corresponding payout-address parameter on your miner connection.</p>
                       <h4>Why is my displayed hashrate zero or different from my miner?</h4>
