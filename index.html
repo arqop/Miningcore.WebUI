@@ -197,6 +197,20 @@ Apply one or more of the following classes to get the desired effect
 			</div>
 			</br>
 			<div class="col-12">
+				<div class="card card-shadow proxy-teaser">
+					<div class="proxy-teaser-heading">
+						<div>
+							<p class="proxy-eyebrow">SHA-256D · ONE CONNECTION · THREE ROUTES</p>
+							<h2>Hash rotation proxy</h2>
+						</div>
+						<span class="proxy-status">LAN TESTING · NOT PUBLIC</span>
+					</div>
+					<p>A single SHA-256D miner rotates evenly through Bitcoin and its AuxPoW rewards, Auroracoin, and Joulecoin. Each route gets a 30-second turn in a 90-second cycle.</p>
+					<p class="proxy-endpoint-note"><strong>Public miner access is not available yet.</strong> We’ll post the connection details here when the public listener is ready.</p>
+				</div>
+			</div>
+			</br>
+			<div class="col-12">
 				<div class="card card-shadow">
 					<h5 class="card-header bg-green"><i class="fas fa-coins"></i> Pool Coins</h5>
 					<div class="card-body p-0">
@@ -654,6 +668,32 @@ Apply one or more of the following classes to get the desired effect
 			<h1>POOL<small>connection</small></h1>
 		</section>
 		<div class="content container-fluid">
+		  <div class="row">
+			<div class="col-lg-12 col-md-12">
+			  <section class="card proxy-details" aria-labelledby="proxy-title">
+				<div class="proxy-details-heading">
+				  <div>
+					<p class="proxy-eyebrow">SHA-256D · EQUAL ROTATION</p>
+					<h2 id="proxy-title"><i class="fas fa-random" aria-hidden="true"></i> Multi-pool rotation proxy</h2>
+				  </div>
+				  <span class="proxy-status">LAN TESTING · NOT PUBLIC</span>
+				</div>
+				<p class="proxy-intro">One SHA-256D miner connection rotates among three existing pool routes. It mines one route at a time; this does not split or duplicate your hashrate.</p>
+				<div class="proxy-route-grid">
+				  <div class="proxy-route proxy-route-bitcoin"><span>30-SECOND TURN</span><strong>Bitcoin + AuxPoW</strong><small>Bitcoin and opted-in merged-mining rewards</small></div>
+				  <div class="proxy-route proxy-route-aur"><span>30-SECOND TURN</span><strong>Auroracoin</strong><small>SHA-256D route</small></div>
+				  <div class="proxy-route proxy-route-joule"><span>30-SECOND TURN</span><strong>Joulecoin</strong><small>SHA-256D route</small></div>
+				</div>
+				<div class="proxy-payout">
+				  <h3>Choose payout addresses</h3>
+				  <p>Put any payout addresses you want to use in the miner password. Separate entries with commas:</p>
+				  <code>btc=BTC_ADDRESS,aur=AUR_ADDRESS,joule=JOULE_ADDRESS</code>
+				  <p>Leave out a selector and that route’s rewards accrue to its configured pool wallet.</p>
+				</div>
+				<div class="proxy-endpoint-note"><strong>Public miner access is not available yet.</strong> The proxy is currently for LAN testing; no public connection address or port is published.</div>
+			  </section>
+			</div>
+		  </div>
 		
 		  <div class="row">
 			<div class="col-lg-12 col-md-12">
