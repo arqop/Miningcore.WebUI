@@ -210,3 +210,11 @@ body{background-image:none!important}
 :root[data-theme=dark] .block-odds-summary>div:nth-child(3){background:#f4e653;color:#171717}
 :root[data-theme=dark] .estimate-live-label{background:#37cfb5;color:#101713}
 @media(max-width:700px){.block-odds{padding:16px!important}.block-odds-heading{flex-direction:column;gap:10px}.block-odds-summary{grid-template-columns:1fr}.block-odds-summary>div{min-height:72px}}
+
+/* Dashboard and Connect use different resting colors so hover is visible. */
+#main-sidebar .nav-dashboard>a i{background:var(--blue)!important;color:#F4EEDC!important}
+#main-sidebar .nav-connect>a i{background:var(--mint)!important;color:var(--ink)!important}
+#main-sidebar .nav-dashboard:hover>a i,#main-sidebar .nav-connect:hover>a i{background:var(--yellow)!important;color:var(--ink)!important}
+:root[data-theme=dark] #main-sidebar .nav-dashboard>a i{background:#477dff!important;color:#fff!important}
+:root[data-theme=dark] #main-sidebar .nav-connect>a i{background:#37cfb5!important;color:#101713!important}
+:root[data-theme=dark] #main-sidebar .nav-dashboard:hover>a i,:root[data-theme=dark] #main-sidebar .nav-connect:hover>a i{background:#f4e653!important;color:#171717!important}
