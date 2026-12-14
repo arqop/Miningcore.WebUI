@@ -411,33 +411,35 @@ Apply one or more of the following classes to get the desired effect
 				</div>
 			</div>
 
-			<div class="row" id="mydoge-estimate-panel" style="display:none;">
-				<div class="col-lg-12 col-md-12">
-					<section class="card card-shadow mydoge-estimates" aria-labelledby="mydoge-estimate-title">
-						<div class="mydoge-estimates-heading">
-							<div>
-								<p class="estimate-eyebrow">LIVE POOL ESTIMATE · SCRYPT AUXPOW</p>
-								<h2 id="mydoge-estimate-title">Mydogecoin block odds</h2>
-							</div>
-							<span class="estimate-live-label">REFRESHES WITH POOL STATS</span>
-						</div>
-						<div class="mydoge-estimate-summary">
-							<div><span>Mean time between pool blocks</span><strong id="mydoge-mean-time">—</strong></div>
-							<div><span>Current Zetacoin pool hashrate</span><strong id="mydoge-pool-hashrate">—</strong></div>
-							<div><span>Mydogecoin network difficulty</span><strong id="mydoge-network-difficulty">—</strong></div>
-						</div>
-						<div class="table-responsive">
-							<table class="table mydoge-estimate-table">
-								<thead><tr><th>Interval</th><th>Chance of 1+ block</th><th>Expected pool blocks</th><th>Expected pool reward after fee</th></tr></thead>
-								<tbody>
-									<tr><th>1 hour</th><td id="mydoge-odds-1h">—</td><td id="mydoge-blocks-1h">—</td><td id="mydoge-reward-1h">—</td></tr>
-									<tr><th>6 hours</th><td id="mydoge-odds-6h">—</td><td id="mydoge-blocks-6h">—</td><td id="mydoge-reward-6h">—</td></tr>
-									<tr><th>24 hours</th><td id="mydoge-odds-24h">—</td><td id="mydoge-blocks-24h">—</td><td id="mydoge-reward-24h">—</td></tr>
-				</tbody>
-				</table>
-			</div>
-			<p class="mydoge-estimate-note">These are pool-wide estimates calculated from current pool hashrate and network difficulty, assuming a 2.5 MYDOGE block subsidy and the configured 1% fee. They are not a timer or a guaranteed payout; actual rewards vary with luck and are shared through PPLNS according to eligible shares. Transaction fees and orphaned blocks are not included.</p>
-			</section>
+			            <div class="row" id="block-odds-panel" style="display:none;">
+                <div class="col-lg-12 col-md-12">
+                    <section class="card card-shadow block-odds" aria-labelledby="block-odds-title">
+                        <div class="block-odds-heading">
+                            <div>
+                                <p class="estimate-eyebrow">POOL-WIDE ESTIMATE - LIVE HASHRATE</p>
+                                <h2 id="block-odds-title">Block odds</h2>
+                                <p id="block-odds-route" class="block-odds-route"></p>
+                            </div>
+                            <span class="estimate-live-label">REFRESHES WITH POOL STATS</span>
+                        </div>
+                        <div class="block-odds-summary">
+                            <div><span>Mean time between pool blocks</span><strong id="block-odds-mean-time">-</strong></div>
+                            <div><span>Current pool hashrate</span><strong id="block-odds-pool-hashrate">-</strong></div>
+                            <div><span>Network difficulty</span><strong id="block-odds-network-difficulty">-</strong></div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table block-odds-table">
+                                <thead><tr><th>Time interval</th><th>Chance of 1+ pool block</th><th>Expected pool blocks</th><th>Expected pool reward after fee</th></tr></thead>
+                                <tbody>
+                                    <tr><th>1 hour</th><td id="block-odds-chance-1h">-</td><td id="block-odds-count-1h">-</td><td id="block-odds-reward-1h">-</td></tr>
+                                    <tr><th>6 hours</th><td id="block-odds-chance-6h">-</td><td id="block-odds-count-6h">-</td><td id="block-odds-reward-6h">-</td></tr>
+                                    <tr><th>24 hours</th><td id="block-odds-chance-24h">-</td><td id="block-odds-count-24h">-</td><td id="block-odds-reward-24h">-</td></tr>
+                                    <tr><th>7 days</th><td id="block-odds-chance-7d">-</td><td id="block-odds-count-7d">-</td><td id="block-odds-reward-7d">-</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p id="block-odds-note" class="block-odds-note">Estimates use current pool hashrate and network difficulty with a Poisson model. They describe pool-wide block chances, not a timer or guarantee. Miner rewards depend on payout rules and eligible shares.</p>
+                    </section>
 			</div>
 			</div>
 		</div>			

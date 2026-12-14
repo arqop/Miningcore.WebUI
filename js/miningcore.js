@@ -581,46 +581,103 @@ function doesFileExist(urlToFile) {
 
 // STATS page data
 function formatEstimateDuration(seconds) {
-  if (!isFinite(seconds) || seconds <= 0) return "—";
-  var totalMinutes = Math.round(seconds / 60);
-  var hours = Math.floor(totalMinutes / 60);
-  var minutes = totalMinutes % 60;
-  if (hours === 0) return minutes + " min";
-  if (minutes === 0) return hours + " hr";
-  return hours + " hr " + minutes + " min";
+  if (!isFinite(seconds) || seconds <= 0) return "-";
+  var day = 86400;
+  var year = 365.25 * day;
+  if (seconds >= year) {
+    var years = seconds / year;
+    return (years >= 100 ? Math.round(years) : years.toFixed(1)) + " years";
+  }
+  if (seconds >= 7 * day) return Math.round(seconds / day) + " days";
+  if (seconds >= day) {
+    var days = Math.floor(seconds / day);
+    var hours = Math.round((seconds - days * day) / 3600);
+    return hours >= 24 ? (days + 1) + " days" : days + " d " + hours + " hr";
+  }
+  if (seconds >= 3600) {
+    var hours = Math.floor(seconds / 3600);
+    var minutes = Math.round((seconds - hours * 3600) / 60);
+    return minutes >= 60 ? (hours + 1) + " hr" : hours + " hr " + minutes + " min";
+  }
+  if (seconds >= 60) return Math.round(seconds / 60) + " min";
+  return Math.max(1, Math.round(seconds)) + " sec";
 }
 
-function renderMydogeBlockEstimates(pool) {
-  var panel = $("#mydoge-estimate-panel");
-  panel.hide();
-  if (!pool || pool.id !== "mydogecoin-auxiliary-pplns") return;
+function formatOddsPercent(percent) {
+  if (!isFinite(percent) || percent < 0) return "-";
+  if (percent > 0 && percent < 0.01) return "<0.01%";
+  return percent.toFixed(percent < 1 ? 2 : 1) + "%";
+}
 
+function formatExpectedBlockCount(count) {
+  if (!isFinite(count) || count < 0) return "-";
+  return count > 0 && count < 0.01 ? count.toExponential(2) : count.toFixed(2);
+}
+
+function renderBlockOdds(pool) {
+  var panel = $("#block-odds-panel");
+  if (!pool) {
+    panel.hide();
+    return;
+  }
+
+  var coinName = pool.coin && (pool.coin.name || pool.coin.type) || "Coin";
+  var ticker = pool.coin && pool.coin.type || "";
+  var parent = auxPowParents[pool.id];
   var poolHashrate = Number(pool.poolStats && pool.poolStats.poolHashrate);
   var networkDifficulty = Number(pool.networkStats && pool.networkStats.networkDifficulty);
   var poolFeePercent = Number(pool.poolFeePercent);
-  // Mydogecoin mainnet subsidy is 2.5 MYDOGE at current heights.
-  var blockSubsidy = 2.5;
+  var blockSubsidy = Number(pool.networkStats && pool.networkStats.blockReward);
+  if (!isFinite(blockSubsidy) || blockSubsidy <= 0) {
+    var configuredSubsidies = { "mydogecoin-auxiliary-pplns": 2.5 };
+    blockSubsidy = configuredSubsidies[pool.id] || 0;
+  }
   var hashesPerDifficultyOne = 4294967296;
-  if (!isFinite(poolHashrate) || poolHashrate <= 0 || !isFinite(networkDifficulty) || networkDifficulty <= 0) return;
-  if (!isFinite(poolFeePercent) || poolFeePercent < 0 || poolFeePercent >= 100) poolFeePercent = 0;
+  var routeText = parent ? "Merged AuxPoW reward - earned through " + parent.name : "Direct mining pool";
 
-  var expectedSeconds = networkDifficulty * hashesPerDifficultyOne / poolHashrate;
-  var netBlockReward = blockSubsidy * (1 - poolFeePercent / 100);
+  $("#block-odds-title").text(coinName + " block odds");
+  $("#block-odds-route").text(routeText);
+  $("#block-odds-pool-hashrate").text(
+    isFinite(poolHashrate) && poolHashrate > 0 ? _formatter(poolHashrate, 2, "H/s") : "Waiting for pool hashrate"
+  );
+  $("#block-odds-network-difficulty").text(
+    isFinite(networkDifficulty) && networkDifficulty > 0 ? _formatter(networkDifficulty, 3, "") : "Unavailable"
+  );
+
   var intervals = [
     { id: "1h", seconds: 3600 },
     { id: "6h", seconds: 21600 },
-    { id: "24h", seconds: 86400 }
+    { id: "24h", seconds: 86400 },
+    { id: "7d", seconds: 604800 }
   ];
 
-  $("#mydoge-mean-time").text(formatEstimateDuration(expectedSeconds));
-  $("#mydoge-pool-hashrate").text(_formatter(poolHashrate, 2, "H/s"));
-  $("#mydoge-network-difficulty").text(_formatter(networkDifficulty, 2, ""));
+  if (!isFinite(poolHashrate) || poolHashrate <= 0 || !isFinite(networkDifficulty) || networkDifficulty <= 0) {
+    $("#block-odds-mean-time").text("Unavailable");
+    $("#block-odds-note").text("Odds appear when the pool has a live hashrate estimate and the daemon reports network difficulty. Expected reward appears only when the current block subsidy is known.");
+    $.each(intervals, function(index, interval) {
+      $("#block-odds-chance-" + interval.id).text("-");
+      $("#block-odds-count-" + interval.id).text("-");
+      $("#block-odds-reward-" + interval.id).text("Unavailable");
+    });
+    panel.show();
+    return;
+  }
+
+  var expectedSeconds = networkDifficulty * hashesPerDifficultyOne / poolHashrate;
+  $("#block-odds-mean-time").text(formatEstimateDuration(expectedSeconds));
+  $("#block-odds-note").text(
+    "Pool-wide estimate for " + coinName + (ticker ? " (" + ticker + ")" : "") +
+    (parent ? ", using the " + parent.name + " parent pool hashrate" : "") +
+    ". It uses current pool hashrate and network difficulty with a Poisson model; it is not a timer or guarantee. Expected reward is shown only when the current subsidy is available; actual miner rewards depend on payout rules and eligible shares."
+  );
+
   $.each(intervals, function(index, interval) {
     var expectedBlocks = interval.seconds / expectedSeconds;
     var chancePercent = (1 - Math.exp(-expectedBlocks)) * 100;
-    $("#mydoge-odds-" + interval.id).text(chancePercent.toFixed(1) + "%");
-    $("#mydoge-blocks-" + interval.id).text(expectedBlocks.toFixed(2));
-    $("#mydoge-reward-" + interval.id).text((expectedBlocks * netBlockReward).toFixed(2) + " MYDOGE");
+    $("#block-odds-chance-" + interval.id).text(formatOddsPercent(chancePercent));
+    $("#block-odds-count-" + interval.id).text(formatExpectedBlockCount(expectedBlocks));
+    var netReward = blockSubsidy > 0 ? expectedBlocks * blockSubsidy * (1 - (isFinite(poolFeePercent) ? poolFeePercent : 0) / 100) : null;
+    $("#block-odds-reward-" + interval.id).text(netReward === null ? "Unavailable" : netReward.toFixed(4) + " " + ticker);
   });
   panel.show();
 }
@@ -628,7 +685,7 @@ function renderMydogeBlockEstimates(pool) {
 function loadStatsData() {
   return $.ajax(API + "pools")
     .done(function(data) {
-      renderMydogeBlockEstimates(data.pools.find(function(item) { return currentPool === item.id; }));
+      renderBlockOdds(data.pools.find(function(item) { return currentPool === item.id; }));
       $.each(data.pools, function(index, value) {
         if (currentPool === value.id) {
 			
