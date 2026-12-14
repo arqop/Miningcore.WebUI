@@ -191,7 +191,7 @@ Apply one or more of the following classes to get the desired effect
 				<div class="card card-shadow card-body">
 					<center><h5>Welcome to the ARQOP Mining Pool</h5></center>
 					<hr>
-					<p>Mine directly on Bitcoin, Zetacoin, or Auroracoin. AuxPoW coins are merged-mined through their parent pool and do not have their own miner ports. Connect to Bitcoin to earn Bitcoin and any AuxPoW rewards you opt into, or connect to Zetacoin for Zetacoin, Mydogecoin, and Worldcoin rewards.</p>
+					<p>Mine directly on Bitcoin, Zetacoin, Auroracoin, Joulecoin, or Bullion256. AuxPoW coins are merged-mined through their parent pool and do not have their own miner ports. Connect to Bitcoin for Bitcoin and its opted-in AuxPoW rewards, or Zetacoin for Zetacoin, Mydogecoin, and Worldcoin.</p>
 					</br>
 				</div>
 			</div>
@@ -200,13 +200,13 @@ Apply one or more of the following classes to get the desired effect
 				<div class="card card-shadow proxy-teaser">
 					<div class="proxy-teaser-heading">
 						<div>
-							<p class="proxy-eyebrow">SHA-256D · ONE CONNECTION · THREE ROUTES</p>
+							<p class="proxy-eyebrow">SHA-256D · ONE CONNECTION · FOUR ROUTES</p>
 							<h2>Hash rotation proxy</h2>
 						</div>
-						<span class="proxy-status">LAN TESTING · NOT PUBLIC</span>
+						<span class="proxy-status">PUBLIC · PORT 4444</span>
 					</div>
-					<p>A single SHA-256D miner rotates evenly through Bitcoin and its AuxPoW rewards, Auroracoin, and Joulecoin. Each route gets a 30-second turn in a 90-second cycle.</p>
-					<p class="proxy-endpoint-note"><strong>Public miner access is not available yet.</strong> We’ll post the connection details here when the public listener is ready.</p>
+					<p>A single SHA-256D miner rotates evenly through Bitcoin and its AuxPoW rewards, Auroracoin, Joulecoin, and Bullion256. Each route gets a 30-second turn in a two-minute cycle.</p>
+					<p class="proxy-endpoint-note"><strong>Proxy endpoint:</strong> <code>stratum+tcp://pool.arqop.org:4444</code>. One route is mined at a time; hashrate is not split or duplicated.</p>
 				</div>
 			</div>
 			</br>
@@ -708,21 +708,22 @@ Apply one or more of the following classes to get the desired effect
 					<p class="proxy-eyebrow">SHA-256D · EQUAL ROTATION</p>
 					<h2 id="proxy-title"><i class="fas fa-random" aria-hidden="true"></i> Multi-pool rotation proxy</h2>
 				  </div>
-				  <span class="proxy-status">LAN TESTING · NOT PUBLIC</span>
+				  <span class="proxy-status">PUBLIC · PORT 4444</span>
 				</div>
-				<p class="proxy-intro">One SHA-256D miner connection rotates among three existing pool routes. It mines one route at a time; this does not split or duplicate your hashrate.</p>
+				<p class="proxy-intro">One SHA-256D miner connection rotates among four pool routes. It mines one route at a time; this does not split or duplicate your hashrate.</p>
 				<div class="proxy-route-grid">
 				  <div class="proxy-route proxy-route-bitcoin"><span>30-SECOND TURN</span><strong>Bitcoin + AuxPoW</strong><small>Bitcoin and opted-in merged-mining rewards</small></div>
 				  <div class="proxy-route proxy-route-aur"><span>30-SECOND TURN</span><strong>Auroracoin</strong><small>SHA-256D route</small></div>
 				  <div class="proxy-route proxy-route-joule"><span>30-SECOND TURN</span><strong>Joulecoin</strong><small>SHA-256D route</small></div>
+				  <div class="proxy-route proxy-route-bullion"><span>30-SECOND TURN</span><strong>Bullion256</strong><small>SHA-256D route</small></div>
 				</div>
 				<div class="proxy-payout">
 				  <h3>Choose payout addresses</h3>
 				  <p>Put any payout addresses you want to use in the miner password. Separate entries with commas:</p>
-				  <code>btc=BTC_ADDRESS,aur=AUR_ADDRESS,joule=JOULE_ADDRESS</code>
+				  <code>btc=BTC_ADDRESS,aur=AUR_ADDRESS,joule=XJO_ADDRESS,bul=BUL_ADDRESS</code>
 				  <p>Leave out a selector and that route’s rewards accrue to its configured pool wallet.</p>
 				</div>
-				<div class="proxy-endpoint-note"><strong>Public miner access is not available yet.</strong> The proxy is currently for LAN testing; no public connection address or port is published.</div>
+				<div class="proxy-endpoint-note"><strong>Connect:</strong> <code>stratum+tcp://pool.arqop.org:4444</code> · Miner password can contain comma-separated payout selectors such as <code>btc=ADDRESS,aur=ADDRESS,joule=ADDRESS,bul=ADDRESS</code>. Omitted selectors accrue to that route’s pool wallet.</div>
 			  </section>
 			</div>
 		  </div>

@@ -49,6 +49,10 @@ var auxPowParents = {
 };           				// Stratum address is:  domain.com
 
 // Chainz currently provides explorers for these pool daemons.
+var externalExplorers = {
+  "bullion256-sha256-pplns": "https://explorer.bullion256.org/"
+};
+
 var chainzCoins = {
   "auroracoin-sha256-pplns": "aur",
   "ixcoin-auxiliary-pplns": "ixc",
@@ -61,7 +65,12 @@ function chainzExplorerUrl(poolId) {
   return slug ? "https://chainz.cryptoid.info/" + slug + "/" : "";
 }
 
+function poolExplorerUrl(poolId) {
+  return externalExplorers[poolId] || chainzExplorerUrl(poolId);
+}
+
 function blockExplorerUrl(poolId, height, fallbackUrl) {
+  if (externalExplorers[poolId]) return fallbackUrl || externalExplorers[poolId];
   var explorerUrl = chainzExplorerUrl(poolId);
   if (explorerUrl && height !== undefined && height !== null) {
     return explorerUrl + "block.dws?" + encodeURIComponent(height) + ".htm";
@@ -221,8 +230,9 @@ function loadHomePage() {
         var routeLabel = auxParent ? "MERGED REWARD · VIA " + auxParent.name : "DIRECT MINING · OWN POOL";
         var routeHref = auxParent ? "#" + auxParent.pool + "/connect" : "#" + value.id + "/connect";
         var routeAction = auxParent ? "Connect via " + auxParent.name : "Connect";
-        var explorerUrl = chainzExplorerUrl(value.id);
-        var explorerLink = explorerUrl ? " <a class='coin-explorer-link' href='" + explorerUrl + "' target='_blank' rel='noopener noreferrer'>Chainz ↗</a>" : "";
+        var explorerUrl = poolExplorerUrl(value.id);
+        var explorerLabel = externalExplorers[value.id] ? "Block explorer ↗" : "Chainz ↗";
+        var explorerLink = explorerUrl ? " <a class='coin-explorer-link' href='" + explorerUrl + "' target='_blank' rel='noopener noreferrer'>" + explorerLabel + "</a>" : "";
 
         poolCoinTableTemplate += "<tr class='coin-table-row " + routeKind + "-route'>";
         poolCoinTableTemplate += "<td class='coin'><a href='#" + value.id + "/stats'>" + coinLogo + coinName + " (" + value.coin.type.toUpperCase() + ")</a>" + explorerLink + "<br><span class='route-pill route-pill-" + routeKind + "'>" + routeLabel + "</span></td>";
@@ -629,7 +639,7 @@ function renderBlockOdds(pool) {
   var poolFeePercent = Number(pool.poolFeePercent);
   var blockSubsidy = Number(pool.networkStats && pool.networkStats.blockReward);
   if (!isFinite(blockSubsidy) || blockSubsidy <= 0) {
-    var configuredSubsidies = { "mydogecoin-auxiliary-pplns": 2.5 };
+    var configuredSubsidies = { "mydogecoin-auxiliary-pplns": 2.5, "bullion256-sha256-pplns": 50 };
     blockSubsidy = configuredSubsidies[pool.id] || 0;
   }
   var hashesPerDifficultyOne = 4294967296;
