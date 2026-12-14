@@ -134,6 +134,7 @@ function loadIndex() {
   if (currentPage !== "dashboard") clearInterval(dashboardRefreshTimer);
 
   if (currentPool && currentPage) {
+    clearInterval(proxyStatsRefreshTimer);
     loadNavigation();
     $(".main-index").hide();
 	$(".main-pool").show();
