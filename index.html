@@ -410,6 +410,36 @@ Apply one or more of the following classes to get the desired effect
 					</div>
 				</div>
 			</div>
+
+			<div class="row" id="mydoge-estimate-panel" style="display:none;">
+				<div class="col-lg-12 col-md-12">
+					<section class="card card-shadow mydoge-estimates" aria-labelledby="mydoge-estimate-title">
+						<div class="mydoge-estimates-heading">
+							<div>
+								<p class="estimate-eyebrow">LIVE POOL ESTIMATE · SCRYPT AUXPOW</p>
+								<h2 id="mydoge-estimate-title">Mydogecoin block odds</h2>
+							</div>
+							<span class="estimate-live-label">REFRESHES WITH POOL STATS</span>
+						</div>
+						<div class="mydoge-estimate-summary">
+							<div><span>Mean time between pool blocks</span><strong id="mydoge-mean-time">—</strong></div>
+							<div><span>Current Zetacoin pool hashrate</span><strong id="mydoge-pool-hashrate">—</strong></div>
+							<div><span>Mydogecoin network difficulty</span><strong id="mydoge-network-difficulty">—</strong></div>
+						</div>
+						<div class="table-responsive">
+							<table class="table mydoge-estimate-table">
+								<thead><tr><th>Interval</th><th>Chance of 1+ block</th><th>Expected pool blocks</th><th>Expected pool reward after fee</th></tr></thead>
+								<tbody>
+									<tr><th>1 hour</th><td id="mydoge-odds-1h">—</td><td id="mydoge-blocks-1h">—</td><td id="mydoge-reward-1h">—</td></tr>
+									<tr><th>6 hours</th><td id="mydoge-odds-6h">—</td><td id="mydoge-blocks-6h">—</td><td id="mydoge-reward-6h">—</td></tr>
+									<tr><th>24 hours</th><td id="mydoge-odds-24h">—</td><td id="mydoge-blocks-24h">—</td><td id="mydoge-reward-24h">—</td></tr>
+				</tbody>
+				</table>
+			</div>
+			<p class="mydoge-estimate-note">These are pool-wide estimates calculated from current pool hashrate and network difficulty, assuming a 2.5 MYDOGE block subsidy and the configured 1% fee. They are not a timer or a guaranteed payout; actual rewards vary with luck and are shared through PPLNS according to eligible shares. Transaction fees and orphaned blocks are not included.</p>
+			</section>
+			</div>
+			</div>
 		</div>			
 
 	</div>

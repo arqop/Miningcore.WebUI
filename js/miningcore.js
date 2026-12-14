@@ -580,9 +580,55 @@ function doesFileExist(urlToFile) {
 
 
 // STATS page data
+function formatEstimateDuration(seconds) {
+  if (!isFinite(seconds) || seconds <= 0) return "—";
+  var totalMinutes = Math.round(seconds / 60);
+  var hours = Math.floor(totalMinutes / 60);
+  var minutes = totalMinutes % 60;
+  if (hours === 0) return minutes + " min";
+  if (minutes === 0) return hours + " hr";
+  return hours + " hr " + minutes + " min";
+}
+
+function renderMydogeBlockEstimates(pool) {
+  var panel = $("#mydoge-estimate-panel");
+  panel.hide();
+  if (!pool || pool.id !== "mydogecoin-auxiliary-pplns") return;
+
+  var poolHashrate = Number(pool.poolStats && pool.poolStats.poolHashrate);
+  var networkDifficulty = Number(pool.networkStats && pool.networkStats.networkDifficulty);
+  var poolFeePercent = Number(pool.poolFeePercent);
+  // Mydogecoin mainnet subsidy is 2.5 MYDOGE at current heights.
+  var blockSubsidy = 2.5;
+  var hashesPerDifficultyOne = 4294967296;
+  if (!isFinite(poolHashrate) || poolHashrate <= 0 || !isFinite(networkDifficulty) || networkDifficulty <= 0) return;
+  if (!isFinite(poolFeePercent) || poolFeePercent < 0 || poolFeePercent >= 100) poolFeePercent = 0;
+
+  var expectedSeconds = networkDifficulty * hashesPerDifficultyOne / poolHashrate;
+  var netBlockReward = blockSubsidy * (1 - poolFeePercent / 100);
+  var intervals = [
+    { id: "1h", seconds: 3600 },
+    { id: "6h", seconds: 21600 },
+    { id: "24h", seconds: 86400 }
+  ];
+
+  $("#mydoge-mean-time").text(formatEstimateDuration(expectedSeconds));
+  $("#mydoge-pool-hashrate").text(_formatter(poolHashrate, 2, "H/s"));
+  $("#mydoge-network-difficulty").text(_formatter(networkDifficulty, 2, ""));
+  $.each(intervals, function(index, interval) {
+    var expectedBlocks = interval.seconds / expectedSeconds;
+    var chancePercent = (1 - Math.exp(-expectedBlocks)) * 100;
+    $("#mydoge-odds-" + interval.id).text(chancePercent.toFixed(1) + "%");
+    $("#mydoge-blocks-" + interval.id).text(expectedBlocks.toFixed(2));
+    $("#mydoge-reward-" + interval.id).text((expectedBlocks * netBlockReward).toFixed(2) + " MYDOGE");
+  });
+  panel.show();
+}
+
 function loadStatsData() {
   return $.ajax(API + "pools")
     .done(function(data) {
+      renderMydogeBlockEstimates(data.pools.find(function(item) { return currentPool === item.id; }));
       $.each(data.pools, function(index, value) {
         if (currentPool === value.id) {
 			
