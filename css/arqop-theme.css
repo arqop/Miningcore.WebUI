@@ -220,3 +220,22 @@ body{background-image:none!important}
 :root[data-theme=dark] #main-sidebar .nav-dashboard>a i{background:#477dff!important;color:#fff!important}
 :root[data-theme=dark] #main-sidebar .nav-connect>a i{background:#37cfb5!important;color:#101713!important}
 :root[data-theme=dark] #main-sidebar .nav-dashboard:hover>a i,:root[data-theme=dark] #main-sidebar .nav-connect:hover>a i{background:#f4e653!important;color:#171717!important}
+
+/* Live SHA-256D proxy telemetry */
+.proxy-live{padding:20px 24px!important;border-left:9px solid var(--mint)!important}
+.proxy-live-heading,.proxy-live-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.proxy-live-heading{margin-bottom:16px}.proxy-live-heading h2{margin:0;color:var(--ink);font-size:clamp(22px,2.4vw,32px);font-weight:900}.proxy-live-heading .proxy-eyebrow{margin:0 0 5px}
+.proxy-live-state{padding:7px 10px;border:2px solid var(--ink);background:var(--mint);color:#171717;font:700 11px/1.2 'Space Mono',monospace;text-transform:uppercase;box-shadow:2px 2px 0 var(--ink)}.proxy-live-state.is-down{background:var(--red)}
+.proxy-stats-unavailable{margin:12px 0;padding:12px;border:2px solid var(--ink);background:var(--yellow);color:#171717;font-weight:700}
+.proxy-live-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.proxy-live-metric{min-height:94px;padding:14px 16px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:#171717}
+.proxy-live-metric span,.proxy-route-stat-label{display:block;font:700 10px/1.3 'Space Mono',monospace;letter-spacing:.04em;text-transform:uppercase}.proxy-live-metric strong{display:block;margin-top:8px;font-size:clamp(17px,2vw,25px);line-height:1.15;overflow-wrap:anywhere}
+.proxy-metric-rate{background:var(--blue);color:#fff}.proxy-metric-route{background:var(--yellow)}.proxy-metric-rejected{background:var(--red)}.proxy-metric-errors{background:var(--mint)}
+.proxy-live-chart{padding:14px 16px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink)}.proxy-live-chart-heading{margin-bottom:8px}.proxy-live-chart-heading h3{margin:0;color:var(--ink);font-size:17px;font-weight:900}.proxy-live-chart-heading span,.proxy-live-note{color:var(--muted);font-size:12px}
+#chartProxyHashrate{min-height:280px}#chartProxyHashrate .ct-label{fill:var(--muted);color:var(--muted);font-family:'Space Mono',monospace;font-size:10px}#chartProxyHashrate .ct-grid{stroke:var(--line);stroke-dasharray:4px 5px}
+#chartProxyHashrate .ct-series-a .ct-line{stroke:var(--blue);stroke-width:4px}#chartProxyHashrate .ct-series-b .ct-line{stroke:#159476;stroke-width:4px}#chartProxyHashrate .ct-series-c .ct-line{stroke:#d89d00;stroke-width:4px}#chartProxyHashrate .ct-series-d .ct-line{stroke:#e3493d;stroke-width:4px}
+.proxy-chart-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 2px;font-size:12px;font-weight:800}.proxy-chart-legend span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border:1px solid var(--ink);vertical-align:-1px;background:var(--blue)}
+.proxy-chart-legend .legend-aur:before{background:#159476}.proxy-chart-legend .legend-joule:before{background:#d89d00}.proxy-chart-legend .legend-bullion:before{background:#e3493d}
+.proxy-chart-empty{padding:70px 10px;text-align:center;color:var(--muted);font-weight:700}.proxy-live-routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 10px}
+.proxy-route-stat{min-width:0;padding:13px 14px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:#171717;background:var(--blue)}.proxy-route-stat-aur{background:var(--mint)}.proxy-route-stat-joule{background:var(--yellow)}.proxy-route-stat-bullion{background:var(--red)}
+.proxy-route-stat-label{opacity:.8}.proxy-route-stat strong{display:block;margin:6px 0 8px;font-size:clamp(16px,1.7vw,21px);overflow-wrap:anywhere}.proxy-route-stat h4{margin:0 0 4px;font-size:14px;font-weight:900}.proxy-route-stat small{font-size:11px;line-height:1.35}.proxy-live-note{margin:12px 0 0;line-height:1.45}
+@media(max-width:900px){.proxy-live-summary,.proxy-live-routes{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.proxy-live{padding:16px!important}.proxy-live-summary,.proxy-live-routes{grid-template-columns:1fr}.proxy-live-heading,.proxy-live-chart-heading{align-items:flex-start;flex-direction:column}.proxy-live-metric{min-height:74px}}

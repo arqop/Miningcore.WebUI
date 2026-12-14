@@ -43,6 +43,7 @@
   <script src="js/bootstrap-toggle.js"></script>
   <script src="js/chartist.min.js"></script>
   <script src="js/miningcore.js"></script>
+  <script src="js/proxy-stats.js"></script>
 
   
 </head>
@@ -208,6 +209,21 @@ Apply one or more of the following classes to get the desired effect
 					<p>A single SHA-256D miner rotates evenly through Bitcoin and its AuxPoW rewards, Auroracoin, Joulecoin, and Bullion256. Each route gets a 30-second turn in a two-minute cycle.</p>
 					<p class="proxy-endpoint-note"><strong>Proxy endpoint:</strong> <code>stratum+tcp://pool.arqop.org:4444</code>. One route is mined at a time; hashrate is not split or duplicated.</p>
 				</div>
+			</div>
+			<div class="col-12">
+				<section class="card card-shadow proxy-live" aria-labelledby="proxy-live-title">
+					<div class="proxy-live-heading"><div><p class="proxy-eyebrow">LIVE ROUTE TELEMETRY</p><h2 id="proxy-live-title">Proxy performance</h2></div><span id="proxyStatsState" class="proxy-live-state">Loading stats…</span></div>
+					<div id="proxyStatsUnavailable" class="proxy-stats-unavailable" hidden>Proxy statistics are temporarily unavailable.</div>
+					<div class="proxy-live-summary">
+						<div class="proxy-live-metric proxy-metric-rate"><span>Accepted rate</span><strong id="proxyAcceptedRate">—</strong></div>
+						<div class="proxy-live-metric proxy-metric-route"><span>Current route</span><strong id="proxyCurrentRoute">—</strong></div>
+						<div class="proxy-live-metric proxy-metric-rejected"><span>Rejected rate</span><strong id="proxyRejectedRate">—</strong></div>
+						<div class="proxy-live-metric proxy-metric-errors"><span>Proxy errors</span><strong id="proxyErrorCount">—</strong></div>
+					</div>
+					<div class="proxy-live-chart"><div class="proxy-live-chart-heading"><h3>Accepted hashrate by route</h3><span>Last 24 hours · refreshed every minute</span></div><div id="chartProxyHashrate" class="ct-chart" role="img" aria-label="Proxy accepted hashrate by route over the last 24 hours"></div><div class="proxy-chart-legend"><span class="legend-bitcoin">Bitcoin + AuxPoW</span><span class="legend-aur">Auroracoin</span><span class="legend-joule">Joulecoin</span><span class="legend-bullion">Bullion256</span></div></div>
+					<div id="proxyRouteStats" class="proxy-live-routes"></div>
+					<p class="proxy-live-note">Rates are estimated from accepted shares. With 30-second route turns and 10-minute rate sampling, short-term route values can lag and fluctuate.</p>
+				</section>
 			</div>
 			</br>
 			<div class="col-12">

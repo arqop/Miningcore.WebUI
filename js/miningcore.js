@@ -193,6 +193,7 @@ function loadIndex() {
     }
   } else {
     loadHomePage();
+    loadProxyStats();
   }
   scrollPageTop();
 }
