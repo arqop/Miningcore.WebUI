@@ -734,12 +734,15 @@ Apply one or more of the following classes to get the desired effect
 				  <div class="proxy-route proxy-route-bullion"><span>30-SECOND TURN</span><strong>Bullion256</strong><small>SHA-256D route</small></div>
 				</div>
 				<div class="proxy-payout">
-				  <h3>Choose payout addresses</h3>
-				  <p>Put any payout addresses you want to use in the miner password. Separate entries with commas:</p>
-				  <code>btc=BTC_ADDRESS,aur=AUR_ADDRESS,joule=XJO_ADDRESS,bul=BUL_ADDRESS</code>
-				  <p>Leave out a selector and that route’s rewards accrue to its configured pool wallet.</p>
+				  <h3>Miner login and payouts</h3>
+				  <p><strong>Username:</strong> your Bitcoin mainnet address, a period, then a worker name.</p>
+				  <code>BTC_MAINNET_ADDRESS.worker1</code>
+				  <p><strong>Password:</strong> optional. Add only the payout overrides you want, separated by semicolons:</p>
+				  <code>aur=AUR_ADDRESS;joule=XJO_ADDRESS;bul=BUL_ADDRESS</code>
+				  <code>ixc=IXC_ADDRESS;trc=TRC_ADDRESS;uno=UNO_ADDRESS;nmc=NMC_ADDRESS;mydoge=MYDOGE_ADDRESS;wdc=WDC_ADDRESS</code>
+				  <p>The Bitcoin route pays the address in your username. A selector routes that coin’s reward to your supplied address. Without a selector, direct-route rewards accrue to that pool’s wallet under worker <code>pool</code>; omitted AuxPoW selectors use their configured pool wallets.</p>
 				</div>
-				<div class="proxy-endpoint-note"><strong>Connect:</strong> <code>stratum+tcp://pool.arqop.org:4444</code> · Miner password can contain comma-separated payout selectors such as <code>btc=ADDRESS,aur=ADDRESS,joule=ADDRESS,bul=ADDRESS</code>. Omitted selectors accrue to that route’s pool wallet.</div>
+				<div class="proxy-endpoint-note"><strong>Connect:</strong> <code>stratum+tcp://pool.arqop.org:4444</code> · Use your Bitcoin address and worker as the username. The optional password carries per-coin payout selectors; Bitcoin AuxPoW rewards continue to be mined through the Bitcoin route.</div>
 			  </section>
 			</div>
 		  </div>
