@@ -223,9 +223,16 @@ Apply one or more of the following classes to get the desired effect
 						<div class="proxy-live-metric proxy-metric-rejected"><span>Rejected rate</span><strong id="proxyRejectedRate">—</strong></div>
 						<div class="proxy-live-metric proxy-metric-errors"><span>Proxy errors</span><strong id="proxyErrorCount">—</strong></div>
 					</div>
-					<div class="proxy-live-chart"><div class="proxy-live-chart-heading"><h3>Accepted hashrate by route</h3><span>Last 24 hours · refreshed every minute</span></div><div id="chartProxyHashrate" class="ct-chart" role="img" aria-label="Proxy accepted hashrate by route over the last 24 hours"></div><div class="proxy-chart-legend"><span class="legend-bitcoin">Bitcoin + AuxPoW</span><span class="legend-aur">Auroracoin</span><span class="legend-joule">Joulecoin</span><span class="legend-bullion">Bullion256</span></div></div>
+					<div class="proxy-live-chart proxy-schedule-panel">
+						<div class="proxy-live-chart-heading"><h3>Configured split vs actual route time</h3><span id="proxyScheduleWindow">Waiting for schedule data…</span></div>
+						<div id="proxyScheduleSummary" class="proxy-schedule-summary"></div>
+						<div id="proxyScheduleWorkers" class="table-responsive"></div>
+						<p id="proxyScheduleNote" class="proxy-live-note">Observed route time is measured for each connected worker over its own schedule cycle. It is time routed, not hashrate.</p>
+						<div id="proxyScheduleUnavailable" class="proxy-stats-unavailable" hidden>Schedule telemetry is temporarily unavailable.</div>
+					</div>
+					<div class="proxy-live-chart"><div class="proxy-live-chart-heading"><h3>Accepted hashrate by route</h3><span>Share-derived estimate · last 24 hours</span></div><div id="chartProxyHashrate" class="ct-chart" role="img" aria-label="Estimated proxy accepted hashrate by route over the last 24 hours"></div><div class="proxy-chart-legend"><span class="legend-bitcoin">Bitcoin + AuxPoW</span><span class="legend-aur">Auroracoin</span><span class="legend-joule">Joulecoin</span><span class="legend-bullion">Bullion256</span></div></div>
 					<div id="proxyRouteStats" class="proxy-live-routes"></div>
-					<p class="proxy-live-note">Rates are estimated from accepted shares. Each worker has its own 30-second schedule. The default is 90% Bitcoin and 10% split across the three direct routes. With 10-minute rate sampling, short-term route values can lag and fluctuate.</p>
+					<p class="proxy-live-note">Accepted hashrate is estimated from accepted shares in a rolling 10-minute window. Since a worker’s schedule cycle is 15 minutes by default, this rate chart can miss a route’s short turn. Use the split above to compare the configured schedule with actual route time.</p>
 				</section>
 			</div>
 			</br>

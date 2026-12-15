@@ -239,3 +239,32 @@ body{background-image:none!important}
 .proxy-route-stat{min-width:0;padding:13px 14px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:#171717;background:var(--blue)}.proxy-route-stat-aur{background:var(--mint)}.proxy-route-stat-joule{background:var(--yellow)}.proxy-route-stat-bullion{background:var(--red)}
 .proxy-route-stat-label{opacity:.8}.proxy-route-stat strong{display:block;margin:6px 0 8px;font-size:clamp(16px,1.7vw,21px);overflow-wrap:anywhere}.proxy-route-stat h4{margin:0 0 4px;font-size:14px;font-weight:900}.proxy-route-stat small{font-size:11px;line-height:1.35}.proxy-live-note{margin:12px 0 0;line-height:1.45}
 @media(max-width:900px){.proxy-live-summary,.proxy-live-routes{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.proxy-live{padding:16px!important}.proxy-live-summary,.proxy-live-routes{grid-template-columns:1fr}.proxy-live-heading,.proxy-live-chart-heading{align-items:flex-start;flex-direction:column}.proxy-live-metric{min-height:74px}}
+
+/* Per-worker schedule configuration versus rolling route dwell telemetry. */
+.proxy-schedule-panel{margin-bottom:16px}
+.proxy-schedule-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.proxy-schedule-route{min-width:0;padding:12px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--blue);color:#fff}
+.proxy-schedule-route.proxy-route-stat-aur{background:var(--mint);color:#171717}
+.proxy-schedule-route.proxy-route-stat-joule{background:var(--yellow);color:#171717}
+.proxy-schedule-route.proxy-route-stat-bullion{background:var(--red);color:#171717}
+.proxy-schedule-route>span{display:block;font:700 10px/1.3 'Space Mono',monospace;text-transform:uppercase}
+.proxy-schedule-route>strong{display:block;margin:6px 0;font-size:20px;line-height:1.2}
+.proxy-schedule-route>small{display:block;font-size:11px;line-height:1.4}
+.proxy-dwell-track{height:8px;margin-top:8px;border:1px solid var(--ink);background:rgba(244,238,220,.65);overflow:hidden}
+.proxy-dwell-track>i{display:block;height:100%;background:#171717}
+.proxy-dwell-track>i.dwell-bitcoin{background:#171717}
+.proxy-dwell-track>i.dwell-aur{background:#137d65}
+.proxy-dwell-track>i.dwell-joule{background:#b38100}
+.proxy-dwell-track>i.dwell-bullion{background:#b9342b}
+.proxy-schedule-table{min-width:850px;margin:0}
+.proxy-schedule-table>thead>tr>th{background:var(--paper-alt,var(--paper))!important;color:var(--ink)!important;vertical-align:bottom}
+.proxy-schedule-table>tbody>tr>th,.proxy-schedule-table>tbody>tr>td{vertical-align:top;font-variant-numeric:tabular-nums}
+.proxy-schedule-table td strong,.proxy-schedule-table td small{display:block;white-space:nowrap}
+.proxy-schedule-table td small{margin-top:3px;color:var(--muted);font-size:11px}
+.proxy-schedule-empty{padding:14px;margin:0;color:var(--muted);font-weight:700}
+:root[data-theme=dark] .proxy-schedule-route{background:#477dff;color:#fff}
+:root[data-theme=dark] .proxy-schedule-route.proxy-route-stat-aur{background:#37cfb5;color:#101713}
+:root[data-theme=dark] .proxy-schedule-route.proxy-route-stat-joule{background:#f4e653;color:#171717}
+:root[data-theme=dark] .proxy-schedule-route.proxy-route-stat-bullion{background:#ef6657;color:#171717}
+@media(max-width:900px){.proxy-schedule-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.proxy-schedule-summary{grid-template-columns:1fr}.proxy-schedule-route{padding:10px}}
