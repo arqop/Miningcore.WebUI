@@ -206,7 +206,7 @@ Apply one or more of the following classes to get the desired effect
 						</div>
 						<span class="proxy-status">PUBLIC · PORT 4444</span>
 					</div>
-					<p>A single SHA-256D miner rotates evenly through Bitcoin and its AuxPoW rewards, Auroracoin, Joulecoin, and Bullion256. Each route gets a 30-second turn in a two-minute cycle.</p>
+					<p>Each miner can choose how its SHA-256D hashrate takes turns across Bitcoin and its AuxPoW rewards, Auroracoin, Joulecoin, and Bullion256. Turns last 30 seconds; the default gives 90% of turns to Bitcoin and shares the rest among the three direct routes.</p>
 					<p class="proxy-endpoint-note"><strong>Proxy endpoint:</strong> <code>stratum+tcp://pool.arqop.org:4444</code>. One route is mined at a time; hashrate is not split or duplicated.</p>
 				</div>
 			</div>
@@ -222,7 +222,7 @@ Apply one or more of the following classes to get the desired effect
 					</div>
 					<div class="proxy-live-chart"><div class="proxy-live-chart-heading"><h3>Accepted hashrate by route</h3><span>Last 24 hours · refreshed every minute</span></div><div id="chartProxyHashrate" class="ct-chart" role="img" aria-label="Proxy accepted hashrate by route over the last 24 hours"></div><div class="proxy-chart-legend"><span class="legend-bitcoin">Bitcoin + AuxPoW</span><span class="legend-aur">Auroracoin</span><span class="legend-joule">Joulecoin</span><span class="legend-bullion">Bullion256</span></div></div>
 					<div id="proxyRouteStats" class="proxy-live-routes"></div>
-					<p class="proxy-live-note">Rates are estimated from accepted shares. With 30-second route turns and 10-minute rate sampling, short-term route values can lag and fluctuate.</p>
+					<p class="proxy-live-note">Rates are estimated from accepted shares. Each worker has its own 30-second schedule. The default is 90% Bitcoin and 10% split across the three direct routes. With 10-minute rate sampling, short-term route values can lag and fluctuate.</p>
 				</section>
 			</div>
 			</br>
@@ -721,28 +721,32 @@ Apply one or more of the following classes to get the desired effect
 			  <section class="card proxy-details" aria-labelledby="proxy-title">
 				<div class="proxy-details-heading">
 				  <div>
-					<p class="proxy-eyebrow">SHA-256D · EQUAL ROTATION</p>
-					<h2 id="proxy-title"><i class="fas fa-random" aria-hidden="true"></i> Multi-pool rotation proxy</h2>
+					<p class="proxy-eyebrow">SHA-256D · PER-WORKER SCHEDULE</p>
+					<h2 id="proxy-title"><i class="fas fa-random" aria-hidden="true"></i> Multi-pool schedule proxy</h2>
 				  </div>
 				  <span class="proxy-status">PUBLIC · PORT 4444</span>
 				</div>
-				<p class="proxy-intro">One SHA-256D miner connection rotates among four pool routes. It mines one route at a time; this does not split or duplicate your hashrate.</p>
+				<p class="proxy-intro">One SHA-256D miner connection rotates among four pool routes using a schedule you choose per worker. It mines one route at a time; this does not split or duplicate your hashrate. Each slot lasts 30 seconds.</p>
 				<div class="proxy-route-grid">
-				  <div class="proxy-route proxy-route-bitcoin"><span>30-SECOND TURN</span><strong>Bitcoin + AuxPoW</strong><small>Bitcoin and opted-in merged-mining rewards</small></div>
-				  <div class="proxy-route proxy-route-aur"><span>30-SECOND TURN</span><strong>Auroracoin</strong><small>SHA-256D route</small></div>
-				  <div class="proxy-route proxy-route-joule"><span>30-SECOND TURN</span><strong>Joulecoin</strong><small>SHA-256D route</small></div>
-				  <div class="proxy-route proxy-route-bullion"><span>30-SECOND TURN</span><strong>Bullion256</strong><small>SHA-256D route</small></div>
+				  <div class="proxy-route proxy-route-bitcoin"><span>DEFAULT · 27 OF 30 SLOTS</span><strong>Bitcoin + AuxPoW</strong><small>Bitcoin and opted-in merged-mining rewards</small></div>
+				  <div class="proxy-route proxy-route-aur"><span>DEFAULT · 1 OF 30 SLOTS</span><strong>Auroracoin</strong><small>SHA-256D route</small></div>
+				  <div class="proxy-route proxy-route-joule"><span>DEFAULT · 1 OF 30 SLOTS</span><strong>Joulecoin</strong><small>SHA-256D route</small></div>
+				  <div class="proxy-route proxy-route-bullion"><span>DEFAULT · 1 OF 30 SLOTS</span><strong>Bullion256</strong><small>SHA-256D route</small></div>
 				</div>
 				<div class="proxy-payout">
 				  <h3>Miner login and payouts</h3>
 				  <p><strong>Username:</strong> your Bitcoin mainnet address, a period, then a worker name.</p>
 				  <code>BTC_MAINNET_ADDRESS.worker1</code>
-				  <p><strong>Password:</strong> optional. Add only the payout overrides you want, separated by semicolons:</p>
-				  <code>aur=AUR_ADDRESS;joule=XJO_ADDRESS;bul=BUL_ADDRESS</code>
+				  <p><strong>Password:</strong> optional. Set your worker’s route weights with <code>weights=</code>. Numbers are 30-second slots; zero disables a route. The default is 27:1:1:1, or 90% Bitcoin and 10% split across Auroracoin, Joulecoin, and Bullion256:</p>
+				  <code>weights=btc:27/aur:1/joule:1/bul:1</code>
+				  <p>Choose your own proportions; for example, 90 Bitcoin slots, 9 Auroracoin slots, and 1 Joulecoin slot:</p>
+				  <code>weights=btc:90/aur:9/joule:1/bul:0</code>
+				  <p>You can include payout selectors in the same password, separated by semicolons:</p>
+				  <code>weights=btc:90/aur:9/joule:1/bul:0;aur=AUR_ADDRESS;joule=XJO_ADDRESS</code>
 				  <code>ixc=IXC_ADDRESS;trc=TRC_ADDRESS;uno=UNO_ADDRESS;nmc=NMC_ADDRESS</code>
 				  <p>The Bitcoin route pays the address in your username. A selector routes that coin’s reward to your supplied address. Without a selector, direct-route rewards accrue to that pool’s wallet under worker <code>pool</code>; omitted AuxPoW selectors use their configured pool wallets.</p>
 				</div>
-				<div class="proxy-endpoint-note"><strong>Connect:</strong> <code>stratum+tcp://pool.arqop.org:4444</code> · Use your Bitcoin address and worker as the username. The optional password carries per-coin payout selectors; Bitcoin AuxPoW rewards continue to be mined through the Bitcoin route.</div>
+				<div class="proxy-endpoint-note"><strong>Connect:</strong> <code>stratum+tcp://pool.arqop.org:4444</code> · Use your Bitcoin address and worker as the username. The optional password carries your route weights and per-coin payout selectors; Bitcoin AuxPoW rewards continue to be mined through the Bitcoin route.</div>
 			  </section>
 			</div>
 		  </div>
